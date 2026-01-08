@@ -1,0 +1,41 @@
+# back功能花费配置
+# 使用price表示金钱，point表示点券，如果为0或不写则免费
+costs:
+  - price: 0    # 第1次死亡记录免费
+  - price: 100  # 第2次死亡记录花费
+  - price: 200  # 第3次死亡记录花费
+  - price: 300
+  - price: 400
+  - price: 500
+  - point: 600
+  - point: 700
+  - point: 800
+  - point: 900
+
+# GUI设置
+gui:
+  rows: 6
+  title: "&6死亡记录传送"
+
+  # 边框设置
+  border:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+    slots:
+      - 0,1,2,3,4,5,6,7,8
+      - 9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53
+
+  items:
+    # 死亡记录物品会自动生成在10-43的位置
+    close:
+      slot: 49
+      material: BARRIER
+      name: "&c关闭"
+      lore: []
+    control-panel:
+      slot: 45
+      material: NETHER_STAR
+      name: "&6控制面板"
+      lore:
+        - "&7返回控制面板"

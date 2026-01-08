@@ -1,0 +1,60 @@
+# 控制面板GUI设置
+gui:
+  rows: 3
+  title: "&6控制面板"
+
+  # 边框设置
+  border:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+    slots:
+      - 0,1,2,3,4,5,6,7,8
+      - 9,10,11,12,13,14,15,16,17
+      - 18,19,20,21,22,23,24,25,26
+
+  items:
+    player-head:
+      slot: 4
+      material: PLAYER_HEAD
+      name: "&e{player}"
+      lore:
+        - "&7GreatTPA 控制面板"
+        - "&7管理你的传送设置"
+    toggle:
+      slot: 10
+      material_enabled: REDSTONE_TORCH
+      material_disabled: LEVER
+      name_enabled: "&c免打扰模式 &7(已开启)"
+      name_disabled: "&a免打扰模式 &7(已关闭)"
+      lore:
+        - "&7开启后自动拒绝所有传送请求"
+        - "&7点击切换状态"
+    back:
+      slot: 12
+      material: SKELETON_SKULL
+      name: "&6死亡记录传送"
+      lore:
+        - "&7查看和传送至死亡地点"
+        - "&7点击打开"
+    home:
+      slot: 14
+      material: COMPASS
+      name: "&b传送点管理"
+      lore:
+        - "&7管理你的个人传送点"
+        - "&7点击打开"
+    list:
+      slot: 16
+      material: BOOK
+      name: "&e传送请求列表"
+      lore:
+        - "&7查看待处理的传送请求"
+        - "&7点击打开"
+    home-permission:
+      slot: 22
+      material: EMERALD
+      name: "&b家园传送管理"
+      lore:
+        - "&7设置访客传送费用"
+        - "&7管理家园白名单和管理员"

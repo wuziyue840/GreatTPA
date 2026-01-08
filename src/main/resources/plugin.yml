@@ -1,0 +1,146 @@
+name: GreatTPA
+version: '1.0.8'
+main: xyz.tolite.greatTPA.GreatTPA
+api-version: '1.21'
+authors: [ toilet ]
+description: 伟大的TPA插件
+folia-supported: true
+
+permissions:
+  greattpa.admin:
+    description: 允许访问所有管理员命令
+    default: op
+    children:
+      greattpa.reload: true
+      greattpa.tpadata: true
+      greattpa.tpahomemail.admin: true
+      greattpa.bypass.flying: true
+  greattpa.player:
+    description: 允许访问所有玩家命令
+    default: true
+    children:
+      greattpa.tpa: true
+      greattpa.tpahere: true
+      greattpa.tpaaccept: true
+      greattpa.tpadeny: true
+      greattpa.tpacancel: true
+      greattpa.tpatoggle: true
+      greattpa.back: true
+      greattpa.tpablock: true
+      greattpa.tpaunblock: true
+      greattpa.tpalist: true
+      greattpa.tpartp: true
+      greattpa.tpahome: true
+      greattpa.tpasethome: true
+      greattpa.tpadelhome: true
+      greattpa.tpagui: true
+      greattpa.tpahelp: true
+      greattpa.tpatphome: true
+      greattpa.tpahomeset: true
+      greattpa.tpahomemail: true
+  greattpa.*:
+    description: 允许访问所有GreatTPA命令
+    default: op
+    children:
+      greattpa.admin: true
+      greattpa.player: true
+  greattpa.tpahomemail:
+    description: 允许玩家查看家园传送邮件
+    default: true
+  greattpa.tpahomemail.admin:
+    description: 允许管理与清理家园传送邮件
+    default: op
+  greattpa.bypass.flying:
+    description: 允许在飞行状态下使用传送类功能
+    default: op
+
+# 命令配置
+commands:
+  tpa:
+    description: 请求传送到玩家
+    usage: /tpa <玩家>
+    permission: greattpa.tpa
+  tpahere:
+    description: 请求玩家传送到你
+    usage: /tpahere <玩家>
+    permission: greattpa.tpahere
+  tpaaccept:
+    description: 接受传送请求
+    usage: /tpaaccept [玩家]
+    permission: greattpa.tpaaccept
+  tpadeny:
+    description: 拒绝传送请求
+    usage: /tpadeny [玩家]
+    permission: greattpa.tpadeny
+  tpacancel:
+    description: 取消传送请求
+    usage: /tpacancel [玩家]
+    permission: greattpa.tpacancel
+  tpatoggle:
+    description: 切换免打扰模式
+    usage: /tpatoggle
+    permission: greattpa.tpatoggle
+  back:
+    description: 传送到最后死亡地点
+    usage: /back
+    permission: greattpa.back
+  tpablock:
+    description: 屏蔽玩家传送请求
+    usage: /tpablock <玩家>
+    permission: greattpa.tpablock
+  tpaunblock:
+    description: 解除玩家屏蔽
+    usage: /tpaunblock <玩家>
+    permission: greattpa.tpaunblock
+  tpalist:
+    description: 查看传送请求列表
+    usage: /tpalist
+    permission: greattpa.tpalist
+  tpartp:
+    description: 随机传送
+    usage: /tpartp
+    permission: greattpa.tpartp
+  tpahome:
+    description: 传送到传送点
+    usage: /tpahome [名称]
+    permission: greattpa.tpahome
+  tpasethome:
+    description: 设置传送点
+    usage: /tpasethome <名称>
+    permission: greattpa.tpasethome
+  tpadelhome:
+    description: 删除传送点
+    usage: /tpadelhome <名称>
+    permission: greattpa.tpadelhome
+  tpagui:
+    description: 打开GUI界面
+    usage: /tpagui <back/home/panel/email>
+    permission: greattpa.tpagui
+  tpahelp:
+    description: 显示帮助信息
+    usage: /tpahelp
+    permission: greattpa.tpahelp
+  tpareload:
+    description: 重载插件配置
+    usage: /tpareload
+    permission: greattpa.reload
+  tpadata:
+    description: 数据管理命令
+    usage: /tpadata <convert/import/export/clean> [参数]
+    permission: greattpa.tpadata
+  tpatphome:
+    description: 请求传送到其他玩家的指定家园
+    usage: /tpatphome <玩家> <家园名>
+    permission: greattpa.tpatphome
+  tpahomeset:
+    description: 家园传送管理设置
+    usage: /tpahomeset cost <money/points> <金额> 或 /tpahomeset <permission/admin> ...
+    permission: greattpa.tpahomeset
+  tpahomemailclear:
+    description: 清空指定玩家的家园邮件
+    usage: /tpahomemailclear <玩家>
+    permission: greattpa.tpahomemail.admin
+  tpahomemailclearall:
+    description: 清空所有玩家的家园邮件
+    usage: /tpahomemailclearall
+    permission: greattpa.tpahomemail.admin

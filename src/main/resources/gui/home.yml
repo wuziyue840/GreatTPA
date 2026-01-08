@@ -1,0 +1,43 @@
+# 家园功能花费配置
+create-cost:
+  price: 500
+  point: 0
+
+teleport-cost:
+  price: 100
+  point: 0
+
+# GUI设置
+gui:
+  rows: 6
+  title: "&6传送点管理"
+
+  # 边框设置
+  border:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+    slots:
+      - 0,1,2,3,4,5,6,7,8
+      - 9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53
+
+  items:
+    # 家园物品会自动生成在10-43的位置
+    create-home:
+      slot: 49
+      material: ANVIL
+      name: "&a创建新传送点"
+      lore:
+        - "&7点击创建新的传送点"
+        - "&7花费: &6{price}"
+    close:
+      slot: 53
+      material: BARRIER
+      name: "&c关闭"
+      lore: []
+    control-panel:
+      slot: 45
+      material: NETHER_STAR
+      name: "&6控制面板"
+      lore:
+        - "&7返回控制面板"

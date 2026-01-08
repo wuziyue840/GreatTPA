@@ -1,0 +1,256 @@
+# 插件全局开关
+global-settings:
+  # 语言设置: zh_CN 或 en
+  language: "zh_CN"
+  # 数据库类型: sqlite 或 mysql
+  database-type: "sqlite"
+  
+# 跨服传送
+cross-server:
+  enabled: false
+  # BungeeCord 服务器名称列表
+  servers:
+    - hub
+    - survival
+    - creative
+
+#数据库配置
+database:
+  sqlite:
+    # SQLite数据库文件名
+    file-name: "GreatTPA.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "greattpa"
+    username: "username"
+    password: "password"
+    use-ssl: false
+  # 数据库清理间隔(秒)
+  cleanup-interval: 3600
+
+# 每个命令的详细配置
+command-settings:
+  tpa:
+    enabled: true  # 功能开关
+    cast-time: 0  # 施法时间(秒)
+    max-move-distance: 3.0  # 施法时允许移动的最大距离
+    wait-time: 3  # 传送等待时间(秒)
+    cooldowns: 5  # 冷却时间(秒)
+  tpahere:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 3.0
+    wait-time: 3
+    cooldowns: 5
+  tpaaccept:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  tpadeny:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  tpacancel:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  back:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 2.0
+    wait-time: 3
+    cooldowns: 30
+  tpartp:
+    enabled: true
+    cast-time: 3
+    max-move-distance: 2.0
+    wait-time: 3
+    min-distance: 100  # 最小传送距离
+    max-distance: 500  # 最大传送距离
+    cooldowns: 30
+  tpahome:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 3.0
+    wait-time: 3
+    cooldowns: 5
+  tpasethome:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  tpadelhome:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  tpatoggle:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  tpablock:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  tpaunblock:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  tpalist:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  tpahelp:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  tpagui:
+    enabled: true
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+  tpatphome:
+    enabled: true
+    allow-offline: true # 是否允许传送到离线玩家的家园
+    cast-time: 0
+    max-move-distance: 3.0
+    wait-time: 3
+    max-distance: 0    # 最大传送距离限制(同世界内，0为不限制)
+    cooldowns: 5
+  tpahomeset:       # /tpahomeset 家园传送管理命令设置
+    enabled: true   # 是否启用 /tpahomeset 命令
+    cast-time: 0    # 施法时间(秒)
+    max-move-distance: 0  # 施法阶段允许移动的最大距离(格)
+    wait-time: 0    # 等待时间(秒)
+    cooldowns: 0    # 冷却时间(秒)
+    visitor-default:      # 家园访客传送的全局默认配置
+      enabled: false      # 是否启用访客传送全局默认配置
+      cost-enabled: false # 是否对访客传送收取费用
+      cost-type: "money"  # 收费币种: money(金钱) 或 points(点券)
+      cost-amount: 100    # 访客传送费用金额
+      tax-percent: 10     # 系统抽成百分比(0-100)，10表示抽取10%给系统，其余给家园主人
+      player-editable: true   # 玩家是否可以通过命令修改自己的费用
+      override-player: false  # 是否强制使用全局配置并覆盖玩家自定义
+
+# 传送相关的限制设置
+teleport-restrictions:
+  # 是否检查玩家在同一维度
+  dimension-check: true
+  # 传送请求超时时间(秒)
+  request-timeout: 30
+
+# 粒子效果
+particle-effects:
+  enabled: true
+  # 粒子效果类型: CIRCLE(转圈), FALLING(降落), HALO(魂环)
+  type: "CIRCLE"
+  # 是否在施法阶段显示
+  show-in-cast: true
+  # 是否在等待阶段显示
+  show-in-wait: true
+  # 粒子生成频率(ticks)
+  frequency: 2
+
+# 聊天按钮设置
+chat-buttons:
+  enabled: true
+  # 是否在请求消息中显示同意和拒绝按钮
+  show-in-requests: true
+  # 按钮样式: legacy/adventure
+  style: adventure
+
+back:
+    enabled: true      # 是否启用死亡传送功能
+    max-records: 10    # 最大记录数量
+    cast-time: 0
+    max-move-distance: 0
+    wait-time: 0
+    cooldowns: 5
+
+homes:
+  enabled: true      # 是否启用传送点功能
+  max-homes: 15      # 玩家最大传送点数量
+  free-homes: 5      # 免费家园数量
+  use-points: true   # 是否使用点卷系统
+  cost-per-home: 100 # 创建每个家园需要的点卷数量（超过免费数量后）
+  allow-purchase: true # 是否允许使用点卷增加家园上限
+  free-homes-per: 3    # 可以花费创建的金钱家园数量
+  # 创建金钱家园需要的金钱（可以级数写，3个就100,200,300,6个还可以100,200,300，对应2个100块的家园，2个200块的家园，2个300块的家园）
+  free-homes-per-price: [100]
+
+gui:
+  back:
+    rows: 6          # 死亡记录GUI行数
+    title: "&6死亡记录传送"
+  home:
+    rows: 6          # 传送点GUI行数
+    title: "&6传送点管理"
+  control-panel:
+    rows: 3          # 控制面板GUI行数
+    title: "&6控制面板"
+
+# 自定义命令别名
+command-aliases:
+  tpa: tpa
+  tpahere: tpahere
+  tpaaccept: tpaaccept
+  tpadeny: tpadeny
+  tpacancel: tpacancel
+  back: back
+  tpatoggle: tpatoggle
+  tpablock: tpablock
+  tpaunblock: tpaunblock
+  tpahelp: tpahelp
+  tpareload: tpareload
+  tpalist: tpalist
+  tpartp: tpartp
+  tpasethome: tpasethome
+  tpahome: tpahome
+  tpadelhome: tpadelhome
+  tpagui: tpagui
+  tpadata: tpadata
+  tpatphome: tpatphome
+  tpahomeset: tpahomeset
+
+# 权限节点映射（用于覆盖默认权限）
+permissions:
+  tpa: greattpa.tpa
+  tpahere: greattpa.tpahere
+  tpaaccept: greattpa.tpaaccept
+  tpadeny: greattpa.tpadeny
+  tpacancel: greattpa.tpacancel
+  tpatoggle: greattpa.tpatoggle
+  back: greattpa.back
+  tpalist: greattpa.tpalist
+  tpartp: greattpa.tpartp
+  tpablock: greattpa.tpablock
+  tpaunblock: greattpa.tpaunblock
+  tpasethome: greattpa.tpasethome
+  tpahome: greattpa.tpahome
+  tpadelhome: greattpa.tpadelhome
+  tpagui: greattpa.tpagui
+  tpadata: greattpa.tpadata
+  tpareload: greattpa.reload
+  tpahelp: greattpa.tpahelp
+  tpatphome: greattpa.tpatphome
+  tpahomeset: greattpa.tpahomeset

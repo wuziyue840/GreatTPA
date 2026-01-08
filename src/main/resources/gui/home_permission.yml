@@ -1,0 +1,40 @@
+gui:
+  rows: 3
+  title: "&6家园传送管理"
+
+  border:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+    slots:
+      - 0,1,2,3,4,5,6,7,8
+      - 9,10,11,12,13,14,15,16,17
+      - 18,19,20,21,22,23,24,25,26
+
+  items:
+    cost:
+      slot: 10
+      material: GOLD_INGOT
+      name: "&e传送费用设置"
+    email:
+      slot: 12
+      material: NETHER_STAR
+      name: "&d家园邮件"
+      lore:
+        - "&7点击打开家园传送消息界面"
+    whitelist:
+      slot: 14
+      material: PAPER
+      name: "&b白名单管理"
+      lore:
+        - "&7使用命令 /tpahomeset permission"
+    admin:
+      slot: 16
+      material: PLAYER_HEAD
+      name: "&d领地管理员管理"
+      lore:
+        - "&7使用命令 /tpahomeset admin"
+    close:
+      slot: 22
+      material: BARRIER
+      name: "&c关闭"

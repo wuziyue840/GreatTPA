@@ -1,0 +1,308 @@
+# ==================== Basic Messages ====================
+prefix: "&6[&eGreatTPA&6]"
+noPermission: "&cYou don't have permission to use this command!"
+playerOffline: "&cPlayer is offline or does not exist!"
+playerOnlyCommand: "&cOnly players can use this command"
+featureDisabled: "&cThis feature has been disabled: &e{0}"
+
+# ==================== Casting Related ====================
+castingStart: "&eCasting... Stay still for &6{0} &eseconds"
+castingCancelledMove: "&cCasting failed! You moved too far"
+castingCancelled: "&cCasting cancelled"
+castingComplete: "&aCasting complete"
+casting-complete: "&aCasting complete"
+casting-start: "&eCasting... Stay still for &6{0} &eseconds"
+casting-cancelled-move: "&cCasting failed! You moved too far"
+
+# ==================== Cooldown ====================
+cooldownMessage: "&cPlease wait &6{0} &cseconds before using this command again"
+cooldown: "&cPlease wait &6{0} &cseconds before using this command again"
+
+# ==================== Player Status ====================
+dimensionMismatch: "&cCross-dimension teleport is not allowed"
+dndEnabled: "&aDo-not-disturb mode enabled. All requests will be auto-denied"
+dndDisabled: "&aDo-not-disturb mode disabled"
+playerBlocked: "&cYou have been blocked by this player"
+dndActive: "&cThis player has do-not-disturb mode on"
+cannotTpaSelf: "&cYou cannot send a request to yourself"
+
+# ==================== Command Usage ====================
+tpa.usage: "&cUsage: /tpa <player>"
+tpahere.usage: "&cUsage: /tpahere <player>"
+tpaaccept.usage: "&cUsage: /tpaaccept [player]"
+tpadeny.usage: "&cUsage: /tpadeny [player]"
+tpacancel.usage: "&cUsage: /tpacancel [player]"
+tpablock.usage: "&cUsage: /tpablock <player>"
+tpaunblock.usage: "&cUsage: /tpaunblock <player>"
+tpalist.usage: "&cUsage: /tpalist"
+tpartp.usage: "&cUsage: /tpartp"
+tpasethome.usage: "&cUsage: /tpasethome <name>"
+tpahome.usage: "&cUsage: /tpahome [name]"
+tpadelhome.usage: "&cUsage: /tpadelhome <name>"
+tpagui.usage: "&cUsage: /tpagui <back/home/panel/email>"
+tpadata.usage: "&cUsage: /tpadata <convert/import/export/clean> [args]"
+tpadata.convertUsage: "&cUsage: /tpadata convert <mysql/sqlite>"
+tpadata.importUsage: "&cUsage: /tpadata import <configName>"
+tpadata.exportUsage: "&cUsage: /tpadata export <configName>"
+tpatphome.usage: "&cUsage: /tpatphome <player> <homeName>"
+
+# ==================== TPA Messages ====================
+tpa.sent: "&aRequest sent to &e{0}"
+tpa.received: "✨ &e{0} &6wants to teleport to you\n✅ Type &a/tpaaccept &6to accept\n❌ Type &c/tpadeny &6to refuse\n &eOr click the buttons below"
+tpahere.sent: "&aRequest sent to &e{0} &ato teleport to you"
+tpahere.received: "✨ &e{0} &6asks you to teleport to them\n✅ Type &a/tpaaccept &6to accept\n❌ Type &c/tpadeny &6to refuse\n &eOr click the buttons below"
+
+# ==================== TPA Accept ====================
+tpaaccept.no-request-from: "&cNo pending request from &e{0}"
+tpaaccept.no-requests: "&cNo pending requests"
+tpaaccept.request-expired: "&cRequest has expired"
+tpaaccept.sender-offline: "&cSender is offline"
+tpaaccept.accepted: "&aAccepted &e{0}'s &ateleport request"
+tpaaccept.request-accepted: "&aYour request has been accepted by &e{0}"
+
+# ==================== TPA Deny ====================
+tpadeny.no-request-from: "&cNo pending request from &e{0}"
+tpadeny.no-requests: "&cNo pending requests"
+tpadeny.request-denied: "&c{0} denied your teleport request"
+tpadeny.denied: "&aDenied &e{0}'s &arequest"
+
+# ==================== TPA Cancel Command Messages ====================
+tpacancel.no-request-to: "&cNo request sent to &e{0}"
+tpacancel.no-sent-requests: "&cNo sent requests"
+tpacancel.request-cancelled: "&c{0} cancelled the request"
+tpacancel.cancelled: "&aCancelled request to &e{0}"
+
+# ==================== TPA Block Command Messages ====================
+tpablock.self: "&cYou cannot block yourself"
+tpablock.blocked: "&aBlocked &e{0}'s &arequests"
+
+# ==================== TPA Unblock Command Messages ====================
+tpaunblock.unblocked: "&aUnblocked &e{0}"
+
+# ==================== TPAHere Command Messages ====================
+tpahere.self: "&cYou cannot send a request to yourself"
+tpahere.blocked: "&cYou have been blocked by this player"
+tpahere.toggle-enabled: "&cThis player has do-not-disturb on"
+tpahere.request-sent: "&aRequest sent to &e{0} &ato teleport to you"
+tpahere.request-received: "✨ &e{0} &6asks you to teleport to them\n✅ Type &a/tpaaccept &6to accept\n❌ Type &c/tpadeny &6to refuse\n &eOr click the buttons below"
+tpahere.pending-request: "&cSend failed, please try again later"
+tpatphome.sent: "&aRequested to teleport to &e{0}'s &ahome: &e{1}"
+tpatphome.received: "✨ &e{0} &6wants to teleport to your home &e{1}\n✅ Type &a/tpaaccept &6to accept\n❌ Type &c/tpadeny &6to refuse\n &eOr click the buttons below"
+tpatphome.received-admin: "✨ &e{0} &6wants to teleport to &e{2}'s &6home &e{1}\n✅ Type &a/tpaaccept &6to accept\n❌ Type &c/tpadeny &6to refuse\n &eOr click the buttons below"
+tpatphome.home-not-found-other: "&cHome &e{0} &cnot found for player &e{1}"
+tpatphome.pending-request: "&cSend failed, please try again later"
+tpatphome.too-far: "&cTarget home is too far (limit: &e{0}&c)"
+
+# ==================== TPA Home Command Messages ====================
+tpahome.not-found: "&cHome &e{0} &cnot found"
+tpahome.notFound: "&cHome &e{0} &cnot found"
+
+# ==================== Toggle DND Messages ====================
+toggle.enabled: "&aDo-not-disturb enabled"
+toggle.disabled: "&aDo-not-disturb disabled"
+
+# ==================== Request Handling Messages ====================
+request.expired-sender: "&cYour request to &e{0} &chas expired"
+request.accepted: "&aAccepted &e{0}'s &arequest"
+request.denied: "&cDenied &e{0}'s &crequest"
+request.cancelled: "&aCancelled request to &e{0}"
+request.acceptedBy: "&a{0} accepted your request"
+request.deniedBy: "&c{0} denied your request"
+request.cancelledBy: "&c{0} cancelled the request"
+noPendingRequest: "&cNo pending requests"
+noSentRequest: "&cNo sent requests"
+noRequestToPlayer: "&cNo request sent to {0}"
+request.expired: "&cRequest expired"
+request.expiredSender: "&cYour request to &e{0} &chas expired"
+teleport.success: "&aTeleport successful!"
+teleport.failed: "&cTeleport failed"
+
+# ==================== Request List Messages ====================
+tpalist.title: "&6===== &ePending Requests &6====="
+tpalist.header: "&6===== &ePending Requests (Page {0}/{1}) &6====="
+tpalist.entry: "&a[{0}] &e{1} &7- {2}"
+tpalist.empty: "&aNo pending requests"
+tpalist.no-requests: "&aNo pending requests"
+tpalist.typeTo: "&7(teleport to me)"
+tpalist.typeHere: "&7(teleport to them)"
+tpalist.next-page: "&eType &6/tpalist next &efor next page"
+tpalist.prev-page: "&eType &6/tpalist prev &efor previous page"
+
+# ==================== Block Related Messages ====================
+player.blockedSuccess: "&aBlocked &e{0}'s &arequests"
+player.unblockedSuccess: "&aUnblocked &e{0}"
+alreadyBlocked: "&cPlayer already blocked"
+notBlocked: "&cPlayer not in block list"
+cannotBlockSelf: "&cYou cannot block yourself"
+
+# ==================== Death Back Messages ====================
+back.success: "&aReturned to last death location"
+noDeathLocation: "&cNo death location available"
+back.disabled: "&c/back feature disabled"
+back.death-deleted: "&aDeath record #{0} deleted"
+back.death-delete-failed: "&cFailed to delete death record"
+
+# ==================== Random Teleport Messages ====================
+tpartp.teleported: "&aRandomly teleported!"
+tpartp.cooldown: "&cWait &6{0} &cseconds before using random teleport"
+tpartp.casting: "&ePreparing random teleport... Stay still for &6{0} &eseconds"
+tpartp.disabled: "&cRandom teleport disabled"
+tpartp.success: "&aRandom teleport successful!"
+tpartp.no-safe-location: "&cNo safe location found, try later"
+
+# ==================== Teleport Waiting Messages ====================
+teleport.waiting: "&eTeleport starts in &6{0} &eseconds, don't move..."
+teleport.waitingCancelled: "&cTeleport cancelled, you moved too far"
+teleport.waitingComplete: "&aTeleport starting!"
+
+# ==================== Economy Messages ====================
+economy.insufficientFunds: "&cInsufficient funds, need &6{0}"
+economy.insufficient-funds: "&cInsufficient funds, need &6{0}"
+economy.paid: "&aPaid &6{0}"
+economy.transactionFailed: "&cTransaction failed, try again"
+economy.transaction-failed: "&cTransaction failed, try again"
+economy.free: "&aFree usage (Remaining free uses: &e{0}&a)"
+
+# ==================== Home Messages ====================
+tpasethome.invalidName: "&cHome name can only contain letters, numbers and underscores"
+tpasethome.maxHomes: "&cMax homes reached: {0}"
+tpasethome.created: "&aHome &e{0} &acreated"
+tpasethome.failed: "&cFailed to create home: &e{0}"
+tpadelhome.deleted: "&aHome &e{0} &adeleted"
+tpadelhome.notFound: "&cHome &e{0} &cnot found"
+home.enter-name: "&aEnter a name for the new home:"
+
+# ==================== Particles Messages ====================
+particles.started: "&eTeleport particle effect started"
+particles.stopped: "&eTeleport particle effect ended"
+
+# ==================== Chat Buttons Messages ====================
+chatButton.accept: "&a[✓] Accept"
+chatButton.deny: "&c[✗] Deny"
+chatButton.acceptHover: "Click to accept teleport request"
+chatButton.denyHover: "Click to deny teleport request"
+chatButton.legacyAccept: "&a[✓] /tpaaccept {0} &6- Accept"
+chatButton.legacyDeny: "&c[✗] /tpadeny {0} &6- Deny"
+
+# ==================== Cross-Server Messages ====================
+crossServer.teleport: "&aTeleporting to server: &e{0}"
+crossServer.notEnabled: "&cCross-server teleport not enabled"
+crossServer.notFound: "&cServer &e{0} &cnot found"
+
+# ==================== Database Messages ====================
+database.cleanupStarted: "&aDatabase cleanup started..."
+database.cleanupCompleted: "&aDatabase cleanup completed"
+
+# ==================== Version Compatibility Messages ====================
+version.compatibility: "&eOld Minecraft version detected, compatibility mode enabled"
+
+# ==================== Admin Messages ====================
+tpareload.reloaded: "&aConfig reloaded"
+
+configReloaded: "&aConfig reloaded"
+no-permission: "&cYou don't have permission to execute this command"
+
+# ==================== GUI Messages ====================
+tpagui.invalidType: "&cInvalid GUI type, available: back, home, panel, email"
+tpagui.invalid-type: "&cInvalid GUI type, available: back, home, panel, email"
+
+homemail.cleared: "&aCleared all your home mails"
+homemail.admin.cleared-player: "&aCleared all home mails of &e{0}"
+homemail.admin.cleared-all: "&aCleared all home mails for all players"
+tpahomemailclear.usage: "&cUsage: /tpahomemailclear <player>"
+tpahomemailclearall.usage: "&cUsage: /tpahomemailclearall"
+
+# ==================== Data Management ====================
+tpadata.convertSuccess: "&aDatabase converted to: &e{0}"
+tpadata.convertFailed: "&cDatabase convert failed: &e{0}"
+tpadata.importSuccess: "&aConfig imported: &e{0}"
+tpadata.importFailed: "&cConfig import failed: &e{0}"
+tpadata.exportSuccess: "&aConfig exported: &e{0}"
+tpadata.exportFailed: "&cConfig export failed: &e{0}"
+tpadata.cleanSuccess: "&aDatabase cleaned"
+tpadata.cleanFailed: "&cDatabase clean failed"
+tpadata.invalidSubcommand: "&cInvalid subcommand"
+
+# ==================== Help ====================
+help.header: "&6===== &eGreatTPA Help &6====="
+help.tpa: "&a/tpa <player> &7- Request teleport to player"
+help.tpahere: "&a/tpahere <player> &7- Ask player to teleport to you"
+help.tpaaccept: "&a/tpaaccept [player] &7- Accept request"
+help.tpadeny: "&a/tpadeny [player] &7- Deny request"
+help.tpacancel: "&a/tpacancel [player] &7- Cancel request"
+help.tpatoggle: "&a/tpatoggle &7- Toggle do-not-disturb"
+help.back: "&a/back &7- Return to death point"
+help.tpablock: "&a/tpablock <player> &7- Block player"
+help.tpaunblock: "&a/tpaunblock <player> &7- Unblock player"
+help.tpalist: "&a/tpalist &7- View pending requests"
+help.tpartp: "&a/tpartp &7- Random teleport"
+help.tpahome: "&a/tpahome [name] &7- Teleport to home"
+help.tpasethome: "&a/tpasethome <name> &7- Set home"
+help.tpadelhome: "&a/tpadelhome <name> &7- Delete home"
+help.tpagui: "&a/tpagui <back/home/panel/email> &7- Open GUI"
+help.tpahelp: "&a/tpahelp &7- Show help"
+help.adminHeader: "&6===== &eAdmin Commands &6====="
+help.tpareload: "&a/tpareload &7- Reload config"
+help.tpadata: "&a/tpadata &7- Data management"
+help.footer: "&6===================================="
+help.tpatphome: "&a/tpatphome <player> <homeName> &7- Request teleport to other's home"
+
+# ==================== New TPA Messages ====================
+teleport.cancelled: "&cTeleport cancelled"
+teleport.interrupted: "&cTeleport interrupted"
+teleport-waiting: "&eTeleport starts in &6{0} &eseconds, don't move..."
+teleport-success: "&aTeleport successful!"
+teleport-cancelled: "&cTeleport cancelled"
+
+request.pending: "&eRequest processing..."
+request.timeout: "&cRequest timed out"
+request.invalid: "&cInvalid request"
+
+teleport.preparing: "&ePreparing teleport..."
+teleport.initiated: "&aTeleport initiated"
+
+feature-disabled: "&cThis feature has been disabled: &e{0}"
+
+tpahomeset.usage: "&cUsage: /tpahomeset <cost/permission/admin/help> ..."
+tpahomeset.confirm: "&eSensitive operation, type &6{0} &eagain within 15s to confirm"
+
+tpahomeset.help.header: "&6===== &eHome Teleport Settings &6====="
+tpahomeset.help.cost: "&a/tpahomeset cost [money/points] [amount] &7- Set visitor cost"
+tpahomeset.help.permission: "&a/tpahomeset permission <add/remove/list> ... &7- Whitelist"
+tpahomeset.help.admin: "&a/tpahomeset admin <add/remove/list> ... &7- Home admins"
+tpahomeset.help.footer: "&6===================================="
+
+tpahomeset.cost.usage: "&cUsage: /tpahomeset cost [money/points] [amount] or /tpahomeset cost on/off"
+tpahomeset.cost.invalid-type: "&cType must be money or points"
+tpahomeset.cost.invalid-amount: "&cAmount must be a positive integer"
+tpahomeset.cost.set: "&aVisitor teleport cost set to &e{0} {1}"
+tpahomeset.cost.enabled: "&aVisitor teleport charge enabled: &e{0} {1}"
+tpahomeset.cost.disabled: "&aVisitor teleport charge disabled"
+tpahomeset.cost.no-amount: "&cSet cost first with /tpahomeset cost [money/points] [amount]"
+tpahomeset.cost.readonly: "&cVisitor teleport cost is locked by server config and cannot be changed"
+
+tpahomeset.permission.usage: "&cUsage: /tpahomeset permission <add/remove/list> [player] [home]"
+tpahomeset.permission.home-not-found: "&cYou do not own home &e{0}"
+tpahomeset.permission.added: "&aPlayer &e{0} &aadded to whitelist of home &e{1}"
+tpahomeset.permission.removed: "&aPlayer &e{0} &aremoved from whitelist of home &e{1}"
+tpahomeset.permission.not-found: "&cPlayer &e{0} &cis not in whitelist of home &e{1}"
+tpahomeset.permission.empty: "&aNo whitelist entries"
+tpahomeset.permission.header: "&6===== &eHome Whitelist &6====="
+tpahomeset.permission.entry: "&aHome &e{0} &7-> &f{1}"
+tpahomeset.permission.footer: "&6===================================="
+
+tpahomeset.admin.usage: "&cUsage: /tpahomeset admin <add/remove/list> [player]"
+tpahomeset.admin.added: "&aHome admin added: &e{0}"
+tpahomeset.admin.removed: "&aHome admin removed: &e{0}"
+tpahomeset.admin.not-found: "&cPlayer &e{0} &cis not your home admin"
+tpahomeset.admin.empty: "&aNo home admins configured"
+tpahomeset.admin.header: "&6===== &eHome Admins &6====="
+tpahomeset.admin.entry: "&aAdmin: &e{0}"
+tpahomeset.admin.footer: "&6===================================="
+tpahomeset.admin.cannot-self: "&cYou cannot set yourself as home admin"
+
+tpahomeset.admin.help.header: "&6===== &eHome Admin Management &6====="
+tpahomeset.admin.help.add: "&a/tpahomeset admin add <player> &7- Add admin"
+tpahomeset.admin.help.remove: "&a/tpahomeset admin remove <player> &7- Remove admin"
+tpahomeset.admin.help.list: "&a/tpahomeset admin list &7- List admins"
+tpahomeset.admin.help.footer: "&6===================================="

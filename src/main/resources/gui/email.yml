@@ -1,0 +1,57 @@
+# 邮件GUI设置
+gui:
+  rows: 6
+  title: "&f邮件箱 &7(1/1 页)"
+
+  border:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+    slots:
+      - 0,1,2,3,4,5,6,7,8
+      - 9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53
+      - 10,19,28,37
+
+  items:
+    inbox-unread:
+      slot: 0
+      material: ITEM_FRAME
+      name: "&e收件箱 未读邮件"
+      lore:
+        - "&7查看收件箱的未读邮件"
+    inbox-all:
+      slot: 9
+      material: PAINTING
+      name: "&e收件箱 全部邮件"
+      lore:
+        - "&7查看收件箱的全部邮件"
+    outbox:
+      slot: 18
+      material: CHEST
+      name: "&e发件箱"
+      lore:
+        - "&7查看已发出的所有邮件"
+    home-mail:
+      slot: 27
+      material: NETHER_STAR
+      name: "&e家园邮件"
+      lore:
+        - "&7查看家园传送相关邮件"
+    prev-page:
+      slot: 36
+      material: PAPER
+      name: "&e上一页"
+      lore:
+        - "&7切换到上一页"
+    next-page:
+      slot: 45
+      material: PAPER
+      name: "&e下一页"
+      lore:
+        - "&7切换到下一页"
+    clear:
+      slot: 8
+      material: COMPOSTER
+      name: "&c清空所有邮件"
+      lore:
+        - "&7清空当前玩家的所有邮件"

@@ -1,0 +1,312 @@
+# ==================== 基础消息 ====================
+prefix: "&6[&eGreatTPA&6]"
+noPermission: "&c你没有权限使用此命令!"
+playerOffline: "&c玩家不在线或不存在!"
+playerOnlyCommand: "&c只有玩家可以使用此命令"
+featureDisabled: "&c该功能已被禁用: &e{0}"
+
+# ==================== 施法相关消息 ====================
+castingStart: "&e正在施法... 请保持不动 &6{0} &e秒"
+castingCancelledMove: "&c施法失败！你移动的距离超过了允许范围"
+castingCancelled: "&c施法已取消"
+castingComplete: "&a施法完成"
+casting-complete: "&a施法完成"
+casting-start: "&e正在施法... 请保持不动 &6{0} &e秒"
+casting-cancelled-move: "&c施法失败！你移动的距离超过了允许范围"
+
+# ==================== 冷却时间消息 ====================
+cooldownMessage: "&c请等待 &6{0} &c秒后再使用此命令"
+cooldown: "&c请等待 &6{0} &c秒后再使用此命令"
+
+# ==================== 玩家状态消息 ====================
+dimensionMismatch: "&c无法跨维度传送"
+dndEnabled: "&a已开启免打扰模式，将自动拒绝所有传送请求"
+dndDisabled: "&a已关闭免打扰模式"
+playerBlocked: "&c你已被该玩家屏蔽"
+dndActive: "&c该玩家已开启免打扰模式"
+cannotTpaSelf: "&c不能向自己发送传送请求"
+
+# ==================== 命令用法消息 ====================
+tpa.usage: "&c用法: /tpa <玩家>"
+tpahere.usage: "&c用法: /tpahere <玩家>"
+tpaaccept.usage: "&c用法: /tpaaccept [玩家]"
+tpadeny.usage: "&c用法: /tpadeny [玩家]"
+tpacancel.usage: "&c用法: /tpacancel [玩家]"
+tpablock.usage: "&c用法: /tpablock <玩家>"
+tpaunblock.usage: "&c用法: /tpaunblock <玩家>"
+tpalist.usage: "&c用法: /tpalist"
+tpartp.usage: "&c用法: /tpartp"
+tpasethome.usage: "&c用法: /tpasethome <名称>"
+tpahome.usage: "&c用法: /tpahome [名称]"
+tpadelhome.usage: "&c用法: /tpadelhome <名称>"
+tpagui.usage: "&c用法: /tpagui <back/home/panel/email>"
+tpadata.usage: "&c用法: /tpadata <convert/import/export/clean> [参数]"
+tpadata.convertUsage: "&c用法: /tpadata convert <mysql/sqlite>"
+tpadata.importUsage: "&c用法: /tpadata import <配置名称>"
+tpadata.exportUsage: "&c用法: /tpadata export <配置名称>"
+tpatphome.usage: "&c用法: /tpatphome <玩家> <家园名>"
+
+# ==================== TPA 消息 ====================
+tpa.sent: "&a已向 &e{0} &a发送传送请求"
+tpa.received: "✨ &e{0} &6请求传送到你身边\n✅ 输入 &a/tpaaccept &6接受\n❌ 输入 &c/tpadeny &6拒绝\n &e也可以通过下面的快捷按钮快速处理请求"
+tpahere.sent: "&a已向 &e{0} &a发送'传送到我'的请求"
+tpahere.received: "✨ &e{0} &6请求你传送到他身边\n✅ 输入 &a/tpaaccept &6接受\n❌ 输入 &c/tpadeny &6拒绝\n &e也可以通过下面的快捷按钮快速处理请求"
+
+# ==================== TPA接受命令消息 ====================
+tpaaccept.no-request-from: "&c没有来自 &e{0} &c的传送请求"
+tpaaccept.no-requests: "&c没有待处理的传送请求"
+tpaaccept.request-expired: "&c传送请求已过期"
+tpaaccept.sender-offline: "&c发送者已离线"
+tpaaccept.accepted: "&a已接受 &e{0} &a的传送请求"
+tpaaccept.request-accepted: "&a你的传送请求已被 &e{0} &a接受"
+
+# ==================== TPA拒绝命令消息 ====================
+tpadeny.no-request-from: "&c没有来自 &e{0} &c的传送请求"
+tpadeny.no-requests: "&c没有待处理的传送请求"
+tpadeny.request-denied: "&c{0} 拒绝了你的传送请求"
+tpadeny.denied: "&a已拒绝 &e{0} &a的传送请求"
+
+# ==================== TPA取消命令消息 ====================
+tpacancel.no-request-to: "&c没有向 &e{0} &c发送的传送请求"
+tpacancel.no-sent-requests: "&c没有已发送的传送请求"
+tpacancel.request-cancelled: "&c{0} 取消了传送请求"
+tpacancel.cancelled: "&a已取消向 &e{0} &a发送的传送请求"
+
+# ==================== TPA屏蔽命令消息 ====================
+tpablock.self: "&c不能屏蔽自己"
+tpablock.blocked: "&a已屏蔽 &e{0} &a的传送请求"
+
+# ==================== TPA解除屏蔽命令消息 ====================
+tpaunblock.unblocked: "&a已解除对 &e{0} &a的屏蔽"
+
+# ==================== TPAHere命令专用消息 ====================
+tpahere.self: "&c不能向自己发送传送请求"
+tpahere.blocked: "&c你已被该玩家屏蔽"
+tpahere.toggle-enabled: "&c该玩家已开启免打扰模式"
+tpahere.request-sent: "&a已向 &e{0} &a发送'传送到我'的请求"
+tpahere.request-received: "✨ &e{0} &6请求你传送到他身边\n✅ 输入 &a/tpaaccept &6接受\n❌ 输入 &c/tpadeny &6拒绝\n &e也可以通过下面的快捷按钮快速处理请求"
+tpahere.pending-request: "&c发送请求失败，请稍后再试"
+tpatphome.sent: "&a已向 &e{0} &a请求传送到其家园: &e{1}"
+tpatphome.received: "✨ &e{0} &6请求传送到你的家园 &e{1}\n✅ 输入 &a/tpaaccept &6接受\n❌ 输入 &c/tpadeny &6拒绝\n &e也可以通过下面的快捷按钮快速处理请求"
+tpatphome.received-admin: "✨ &e{0} &6请求传送到 &e{2} &6的家园 &e{1}\n✅ 输入 &a/tpaaccept &6接受\n❌ 输入 &c/tpadeny &6拒绝\n &e也可以通过下面的快捷按钮快速处理请求"
+tpatphome.home-not-found-other: "&c未找到名为 &e{0} &c的家园，所属玩家: &e{1}"
+tpatphome.pending-request: "&c发送请求失败，请稍后再试"
+tpatphome.too-far: "&c目标家园距离过远(上限: &e{0}&c)"
+
+# ==================== TPAHome命令消息 ====================
+tpahome.not-found: "&c未找到名为 &e{0} &c的家园"
+tpahome.notFound: "&c未找到名为 &e{0} &c的家园"
+
+# ==================== 免打扰模式消息 ====================
+toggle.enabled: "&a已开启免打扰模式"
+toggle.disabled: "&a已关闭免打扰模式"
+
+# ==================== 请求处理消息 ====================
+request.expired-sender: "&c你向 &e{0} &c发送的传送请求已过期"
+request.accepted: "&a已接受 &e{0} &a的传送请求"
+request.denied: "&c已拒绝 &e{0} &c的传送请求"
+request.cancelled: "&a已取消向 &e{0} &a发送的传送请求"
+request.acceptedBy: "&a{0} 接受了你的传送请求"
+request.deniedBy: "&c{0} 拒绝了你的传送请求"
+request.cancelledBy: "&c{0} 取消了传送请求"
+noPendingRequest: "&c没有待处理的传送请求"
+noSentRequest: "&c没有已发送的传送请求"
+noRequestToPlayer: "&c没有向 {0} 发送的传送请求"
+request.expired: "&c传送请求已过期"
+request.expiredSender: "&c你向 &e{0} &c发送的传送请求已过期"
+teleport.success: "&a传送成功!"
+teleport.failed: "&c传送失败"
+
+# ==================== 请求列表消息 ====================
+tpalist.title: "&6===== &e待处理的传送请求 &6====="
+tpalist.header: "&6===== &e待处理的传送请求 (第 {0} 页/共 {1} 页) &6====="
+tpalist.entry: "&a[{0}] &e{1} &7- {2}"
+tpalist.empty: "&a没有待处理的传送请求"
+tpalist.no-requests: "&a没有待处理的传送请求"
+tpalist.typeTo: "&7(传送到我)"
+tpalist.typeHere: "&7(传送到我这里)"
+tpalist.next-page: "&e输入 &6/tpalist next &e查看下一页"
+tpalist.prev-page: "&e输入 &6/tpalist prev &e查看上一页"
+
+# ==================== 屏蔽相关消息 ====================
+player.blockedSuccess: "&a已屏蔽 &e{0} &a的传送请求"
+player.unblockedSuccess: "&a已解除对 &e{0} &a的屏蔽"
+alreadyBlocked: "&c该玩家已在屏蔽列表中"
+notBlocked: "&c该玩家不在屏蔽列表中"
+cannotBlockSelf: "&c不能屏蔽自己"
+
+# ==================== 死亡地点消息 ====================
+back.success: "&a已传送至最后一次死亡地点"
+noDeathLocation: "&c没有可用的死亡地点记录"
+back.disabled: "&c/back 功能已被禁用"
+back.death-deleted: "&a已删除死亡记录 #{0}"
+back.death-delete-failed: "&c删除死亡记录失败，请重试"
+
+# ==================== 随机传送消息 ====================
+tpartp.teleported: "&a已随机传送到新位置!"
+tpartp.cooldown: "&c请等待 &6{0} &c秒后再使用随机传送"
+tpartp.casting: "&e正在准备随机传送... 请保持不动 &6{0} &e秒"
+tpartp.disabled: "&c随机传送功能已被禁用"
+tpartp.success: "&a随机传送成功！"
+tpartp.no-safe-location: "&c找不到安全的传送位置，请稍后再试"
+
+# ==================== 传送等待消息 ====================
+teleport.waiting: "&e传送将在 &6{0} &e秒后开始，请勿移动..."
+teleport.waitingCancelled: "&c传送已取消，你移动了太远"
+teleport.waitingComplete: "&a传送开始！"
+
+# ==================== 经济消息 ====================
+economy.insufficientFunds: "&c你的余额不足，需要 &6{0}"
+economy.insufficient-funds: "&c你的余额不足，需要 &6{0}"
+economy.paid: "&a已支付 &6{0}"
+economy.transactionFailed: "&c交易失败，请重试"
+economy.transaction-failed: "&c交易失败，请重试"
+economy.free: "&a免费使用 (剩余免费次数: &e{0}&a)"
+
+# ==================== 家园消息 ====================
+tpasethome.invalidName: "&c家园名称只能包含字母、数字和下划线"
+tpasethome.maxHomes: "&c你已达到最大家园数量限制: {0}"
+tpasethome.created: "&a已成功创建家园: &e{0}"
+tpasethome.failed: "&c创建家园失败: &e{0}"
+tpadelhome.deleted: "&a已删除家园: &e{0}"
+tpadelhome.notFound: "&c未找到名为 &e{0} &c的家园"
+home.enter-name: "&a请输入新传送点的名称:"
+# ==================== 粒子效果消息 ====================
+particles.started: "&e传送粒子效果已开启"
+particles.stopped: "&e传送粒子效果已结束"
+
+# ==================== 聊天按钮消息 ====================
+chatButton.accept: "&a[✓] 接受"
+chatButton.deny: "&c[✗] 拒绝"
+chatButton.acceptHover: "点击接受传送请求"
+chatButton.denyHover: "点击拒绝传送请求"
+chatButton.legacyAccept: "&a[✓] /tpaaccept {0} &6- 接受"
+chatButton.legacyDeny: "&c[✗] /tpadeny {0} &6- 拒绝"
+
+# ==================== 跨服传送消息 ====================
+crossServer.teleport: "&a正在传送到服务器: &e{0}"
+crossServer.notEnabled: "&c跨服传送功能未启用"
+crossServer.notFound: "&c未找到服务器: &e{0}"
+
+# ==================== 数据库消息 ====================
+database.cleanupStarted: "&a开始清理数据库..."
+database.cleanupCompleted: "&a数据库清理完成"
+
+# ==================== 版本兼容消息 ====================
+version.compatibility: "&e检测到旧版本 Minecraft，已启用兼容模式"
+
+# ==================== 管理员消息 ====================
+tpareload.reloaded: "&a配置已重载完成"
+
+configReloaded: "&a配置已重载"
+no-permission: "&c你没有执行此命令的权限"
+
+# ==================== GUI消息 ====================
+tpagui.invalidType: "&c无效的GUI类型，可用: back, home, panel, email"
+tpagui.invalid-type: "&c无效的GUI类型，可用: back, home, panel, email"
+
+homemail.cleared: "&a已清空你的所有家园邮件"
+homemail.admin.cleared-player: "&a已清空玩家 &e{0} &a的所有家园邮件"
+homemail.admin.cleared-all: "&a已清空所有玩家的家园邮件"
+tpahomemailclear.usage: "&c用法: /tpahomemailclear <玩家>"
+tpahomemailclearall.usage: "&c用法: /tpahomemailclearall"
+
+# ==================== 数据管理消息 ====================
+tpadata.convertSuccess: "&a数据库已成功转换为: &e{0}"
+tpadata.convertFailed: "&c数据库转换失败: &e{0}"
+tpadata.importSuccess: "&a配置已成功导入: &e{0}"
+tpadata.importFailed: "&c配置导入失败: &e{0}"
+tpadata.exportSuccess: "&a配置已成功导出: &e{0}"
+tpadata.exportFailed: "&c配置导出失败: &e{0}"
+tpadata.cleanSuccess: "&a数据库已成功清理"
+tpadata.cleanFailed: "&c数据库清理失败"
+tpadata.invalidSubcommand: "&c无效的子命令"
+
+# ==================== 帮助信息 ====================
+help.header: "&6===== &eGreatTPA 帮助 &6====="
+help.tpa: "&a/tpa <玩家> &7- 请求传送到玩家"
+help.tpahere: "&a/tpahere <玩家> &7- 请求玩家传送到你"
+help.tpaaccept: "&a/tpaaccept [玩家] &7- 接受传送请求"
+help.tpadeny: "&a/tpadeny [玩家] &7- 拒绝传送请求"
+help.tpacancel: "&a/tpacancel [玩家] &7- 取消传送请求"
+help.tpatoggle: "&a/tpatoggle &7- 切换免打扰模式"
+help.back: "&a/back &7- 返回死亡地点"
+help.tpablock: "&a/tpablock <玩家> &7- 屏蔽玩家传送请求"
+help.tpaunblock: "&a/tpaunblock <玩家> &7- 解除玩家屏蔽"
+help.tpalist: "&a/tpalist &7- 查看待处理请求列表"
+help.tpartp: "&a/tpartp &7- 随机传送"
+help.tpahome: "&a/tpahome [名称] &7- 传送到传送点"
+help.tpasethome: "&a/tpasethome <名称> &7- 设置传送点"
+help.tpadelhome: "&a/tpadelhome <名称> &7- 删除传送点"
+help.tpagui: "&a/tpagui <back/home/panel/email> &7- 打开GUI界面"
+help.tpahelp: "&a/tpahelp &7- 显示帮助信息"
+help.tpatphome: "&a/tpatphome <玩家> <家园名> &7- 请求传送到他人家园"
+help.adminHeader: "&6===== &e管理员命令 &6====="
+help.tpareload: "&a/tpareload &7- 重载插件配置"
+help.tpadata: "&a/tpadata &7- 数据管理命令"
+help.footer: "&6===================================="
+
+# ==================== 新增的TPA相关消息 ====================
+# 传送取消原因
+teleport.cancelled: "&c传送已取消"
+teleport.interrupted: "&c传送被中断"
+teleport-waiting: "&e传送将在 &6{0} &e秒后开始，请勿移动..."
+teleport-success: "&a传送成功!"
+teleport-cancelled: "&c传送已取消"
+
+# 请求状态
+request.pending: "&e传送请求处理中..."
+request.timeout: "&c传送请求超时"
+request.invalid: "&c无效的传送请求"
+
+# 传送准备
+teleport.preparing: "&e正在准备传送..."
+teleport.initiated: "&a传送已启动"
+
+# ==================== 功能禁用消息 ====================
+feature-disabled: "&c该功能已被禁用: &e{0}"
+
+tpahomeset.usage: "&c用法: /tpahomeset <cost/permission/admin/help> ..."
+tpahomeset.confirm: "&e敏感操作，请在15秒内再次输入 &6{0} &e确认"
+
+tpahomeset.help.header: "&6===== &e家园传送设置 &6====="
+tpahomeset.help.cost: "&a/tpahomeset cost [money/points] [金额] &7- 设置访客传送费用"
+tpahomeset.help.permission: "&a/tpahomeset permission <add/remove/list> ... &7- 白名单管理"
+tpahomeset.help.admin: "&a/tpahomeset admin <add/remove/list> ... &7- 领地管理员管理"
+tpahomeset.help.footer: "&6===================================="
+
+tpahomeset.cost.usage: "&c用法: /tpahomeset cost [money/points] [金额] 或 /tpahomeset cost on/off"
+tpahomeset.cost.invalid-type: "&c费用类型必须为 money(金钱) 或 points(点券)"
+tpahomeset.cost.invalid-amount: "&c金额必须为正整数"
+tpahomeset.cost.set: "&a已将访客传送费用设置为 &e{0} {1}"
+tpahomeset.cost.enabled: "&a已开启访客传送收费: &e{0} {1}"
+tpahomeset.cost.disabled: "&a已关闭访客传送收费"
+tpahomeset.cost.no-amount: "&c请先使用 /tpahomeset cost [money/points] [金额] 设置费用"
+tpahomeset.cost.readonly: "&c服务器已锁定访客传送费用设置，无法通过命令修改"
+
+tpahomeset.permission.usage: "&c用法: /tpahomeset permission <add/remove/list> [玩家] [家园名]"
+tpahomeset.permission.home-not-found: "&c你没有名为 &e{0} &c的家园"
+tpahomeset.permission.added: "&a已将玩家 &e{0} &a加入家园 &e{1} &a白名单"
+tpahomeset.permission.removed: "&a已将玩家 &e{0} &a从家园 &e{1} &a白名单移除"
+tpahomeset.permission.not-found: "&c玩家 &e{0} &c不在家园 &e{1} &c的白名单中"
+tpahomeset.permission.empty: "&a当前没有设置任何白名单"
+tpahomeset.permission.header: "&6===== &e家园白名单列表 &6====="
+tpahomeset.permission.entry: "&a家园 &e{0} &7-> &f{1}"
+tpahomeset.permission.footer: "&6===================================="
+
+tpahomeset.admin.usage: "&c用法: /tpahomeset admin <add/remove/list> [玩家]"
+tpahomeset.admin.added: "&a已添加家园管理员: &e{0}"
+tpahomeset.admin.removed: "&a已移除家园管理员: &e{0}"
+tpahomeset.admin.not-found: "&c玩家 &e{0} &c不是你的家园管理员"
+tpahomeset.admin.empty: "&a当前没有设置任何家园管理员"
+tpahomeset.admin.header: "&6===== &e家园管理员列表 &6====="
+tpahomeset.admin.entry: "&a管理员: &e{0}"
+tpahomeset.admin.footer: "&6===================================="
+tpahomeset.admin.cannot-self: "&c不能将自己设置为家园管理员"
+
+tpahomeset.admin.help.header: "&6===== &e领地管理员管理 &6====="
+tpahomeset.admin.help.add: "&a/tpahomeset admin add <玩家> &7- 添加管理员"
+tpahomeset.admin.help.remove: "&a/tpahomeset admin remove <玩家> &7- 移除管理员"
+tpahomeset.admin.help.list: "&a/tpahomeset admin list &7- 查看管理员列表"
+tpahomeset.admin.help.footer: "&6===================================="
+
