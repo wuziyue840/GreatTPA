@@ -19,6 +19,8 @@ public class TPAGUICommand extends BaseCommand {
 
         Player player = getPlayer(sender);
 
+        if (!checkFeatureEnabled(sender, "tpagui")) return true;
+
         if (args.length < 1) {
             messageUtil.sendMessage(player, "tpagui.usage");
             return true;
@@ -28,17 +30,40 @@ public class TPAGUICommand extends BaseCommand {
 
         switch (guiType) {
             case "back":
+                if (!plugin.getConfig().getBoolean("command-settings.tpagui.enable-back", true)) {
+                    messageUtil.sendMessage(player, "featureDisabled", "tpagui-back");
+                    break;
+                }
                 plugin.getGuiManager().openBackGUI(player);
                 break;
             case "home":
+                if (!plugin.getConfig().getBoolean("command-settings.tpagui.enable-home", true)) {
+                    messageUtil.sendMessage(player, "featureDisabled", "tpagui-home");
+                    break;
+                }
                 plugin.getGuiManager().openHomeGUI(player);
                 break;
             case "panel":
             case "control":
+                if (!plugin.getConfig().getBoolean("command-settings.tpagui.enable-panel", true)) {
+                    messageUtil.sendMessage(player, "featureDisabled", "tpagui-panel");
+                    break;
+                }
                 plugin.getGuiManager().openControlPanel(player);
                 break;
             case "email":
+                if (!plugin.getConfig().getBoolean("command-settings.tpagui.enable-email", true)) {
+                    messageUtil.sendMessage(player, "featureDisabled", "tpagui-email");
+                    break;
+                }
                 plugin.getGuiManager().openHomeMailGUI(player);
+                break;
+            case "tpa":
+                if (!plugin.getConfig().getBoolean("command-settings.tpagui.enable-tpa", true)) {
+                    messageUtil.sendMessage(player, "featureDisabled", "tpagui-tpa");
+                    break;
+                }
+                plugin.getGuiManager().openTpaGUI(player, 1);
                 break;
             default:
                 messageUtil.sendMessage(player, "tpagui.invalid-type");
@@ -51,7 +76,7 @@ public class TPAGUICommand extends BaseCommand {
     @Override
     public List<String> onTabComplete(CommandSender sender, String[] args) {
         if (args.length == 1) {
-            return Arrays.asList("back", "home", "panel", "email");
+            return Arrays.asList("back", "home", "panel", "email", "tpa");
         }
         return Arrays.asList();
     }

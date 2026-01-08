@@ -45,10 +45,13 @@ tpadata.convertUsage: "&cUsage: /tpadata convert <mysql/sqlite>"
 tpadata.importUsage: "&cUsage: /tpadata import <configName>"
 tpadata.exportUsage: "&cUsage: /tpadata export <configName>"
 tpatphome.usage: "&cUsage: /tpatphome <player> <homeName>"
+tpaautoaccept.usage: "&cUsage: /tpaautoaccept <on/off>"
 
 # ==================== TPA Messages ====================
 tpa.sent: "&aRequest sent to &e{0}"
 tpa.received: "✨ &e{0} &6wants to teleport to you\n✅ Type &a/tpaaccept &6to accept\n❌ Type &c/tpadeny &6to refuse\n &eOr click the buttons below"
+tpa.auto-accepted.sender: "&aTarget has auto-accept enabled, teleported to &e{0}"
+tpa.auto-accepted.target: "&aYou automatically accepted request from &e{0}"
 tpahere.sent: "&aRequest sent to &e{0} &ato teleport to you"
 tpahere.received: "✨ &e{0} &6asks you to teleport to them\n✅ Type &a/tpaaccept &6to accept\n❌ Type &c/tpadeny &6to refuse\n &eOr click the buttons below"
 

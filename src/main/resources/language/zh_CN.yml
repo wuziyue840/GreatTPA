@@ -45,10 +45,13 @@ tpadata.convertUsage: "&c用法: /tpadata convert <mysql/sqlite>"
 tpadata.importUsage: "&c用法: /tpadata import <配置名称>"
 tpadata.exportUsage: "&c用法: /tpadata export <配置名称>"
 tpatphome.usage: "&c用法: /tpatphome <玩家> <家园名>"
+tpaautoaccept.usage: "&c用法: /tpaautoaccept <on/off>"
 
 # ==================== TPA 消息 ====================
 tpa.sent: "&a已向 &e{0} &a发送传送请求"
 tpa.received: "✨ &e{0} &6请求传送到你身边\n✅ 输入 &a/tpaaccept &6接受\n❌ 输入 &c/tpadeny &6拒绝\n &e也可以通过下面的快捷按钮快速处理请求"
+tpa.auto-accepted.sender: "&a对方已开启自动同意，已自动传送到 &e{0}"
+tpa.auto-accepted.target: "&a你已自动接受来自 &e{0} &a的传送请求"
 tpahere.sent: "&a已向 &e{0} &a发送'传送到我'的请求"
 tpahere.received: "✨ &e{0} &6请求你传送到他身边\n✅ 输入 &a/tpaaccept &6接受\n❌ 输入 &c/tpadeny &6拒绝\n &e也可以通过下面的快捷按钮快速处理请求"
 

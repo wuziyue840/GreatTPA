@@ -80,17 +80,21 @@ public class DatabaseManager {
         try (Connection conn = dataSource.getConnection();
              Statement stmt = conn.createStatement()) {
 
-            // 玩家数据表
             stmt.executeUpdate(
                     "CREATE TABLE IF NOT EXISTS player_data (" +
                             "player_uuid VARCHAR(36) PRIMARY KEY, " +
                             "toggle_enabled BOOLEAN DEFAULT FALSE, " +
+                            "auto_accept_tpa BOOLEAN DEFAULT FALSE, " +
                             "blocked_players TEXT, " +
                             "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, " +
                             "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)"
             );
 
-            // 传送请求表
+            try {
+                stmt.executeUpdate("ALTER TABLE player_data ADD COLUMN auto_accept_tpa BOOLEAN DEFAULT FALSE");
+            } catch (SQLException ignored) {
+            }
+
             stmt.executeUpdate(
                     "CREATE TABLE IF NOT EXISTS tpa_requests (" +
                             "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -208,9 +212,16 @@ public class DatabaseManager {
             ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
+                boolean autoAccept;
+                try {
+                    autoAccept = rs.getBoolean("auto_accept_tpa");
+                } catch (SQLException e) {
+                    autoAccept = false;
+                }
                 return new PlayerData(
                         UUID.fromString(rs.getString("player_uuid")),
                         rs.getBoolean("toggle_enabled"),
+                        autoAccept,
                         rs.getString("blocked_players")
                 );
             }
@@ -221,14 +232,15 @@ public class DatabaseManager {
     }
 
     public void savePlayerData(PlayerData playerData) {
-        String sql = "INSERT OR REPLACE INTO player_data (player_uuid, toggle_enabled, blocked_players, updated_at) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT OR REPLACE INTO player_data (player_uuid, toggle_enabled, auto_accept_tpa, blocked_players, updated_at) VALUES (?, ?, ?, ?, ?)";
         try (Connection conn = dataSource.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, playerData.getPlayerUUID().toString());
             stmt.setBoolean(2, playerData.isToggleEnabled());
-            stmt.setString(3, playerData.getBlockedPlayersString());
-            stmt.setTimestamp(4, new Timestamp(System.currentTimeMillis()));
+            stmt.setBoolean(3, playerData.isAutoAcceptTpa());
+            stmt.setString(4, playerData.getBlockedPlayersString());
+            stmt.setTimestamp(5, new Timestamp(System.currentTimeMillis()));
 
             stmt.executeUpdate();
         } catch (SQLException e) {

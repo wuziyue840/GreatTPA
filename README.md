@@ -1,8 +1,10 @@
 # GreatTPA
 
+[![Version](https://img.shields.io/badge/Version-1.0.8-brightgreen.svg)](https://github.com/yourusername/GreatTPA/releases)
 [![Java](https://img.shields.io/badge/Java-21+-orange.svg)](https://www.oracle.com/java/technologies/javase-jdk21-downloads.html)
 [![Bukkit](https://img.shields.io/badge/Bukkit-1.21+-green.svg)](https://www.spigotmc.org/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Folia](https://img.shields.io/badge/Folia-Compatible-blue.svg)](https://papermc.io/software/folia)
 
 ## 项目概述
 
@@ -33,7 +35,7 @@ GreatTPA 是一个为Paper 服务器以及旗下分支打造的全能传送插�
 
 - **Java 版本**：Java 21 或更高版本
 - **Minecraft 版本**：1.21 或更高版本
-- **服务端类型**：Paper及其分支
+- **服务端类型**：Paper及其分支，支持Folia多线程服务器
 
 #### 安装步骤
 
@@ -179,6 +181,21 @@ GreatTPA 是一个为Paper 服务器以及旗下分支打造的全能传送插�
 -  - `/tpagui panel`
 -  - `/tpagui email`
 
+#### `/tpaautoaccept <on/off>`
+- **功能描述**：设置是否自动同意 /tpa 请求
+- **使用权限**：`greattpa.tpaautoaccept`
+- **参数说明**：
+  - `on/off`：开启或关闭自动接受
+- **使用示例**：
+  - `/tpaautoaccept on`
+  - `/tpaautoaccept off`
+
+#### `/tpahomemailgui`
+- **功能描述**：打开家园传送消息界面
+- **使用权限**：`greattpa.tpahomemail`
+- **参数说明**：无
+- **使用示例**：`/tpahomemailgui`
+
 #### `/tpahelp`
 - **功能描述**：显示帮助信息
 - **使用权限**：`greattpa.tpahelp`
@@ -205,6 +222,17 @@ GreatTPA 是一个为Paper 服务器以及旗下分支打造的全能传送插�
 -  - `/tpadata convert mysql`
 -  - `/tpadata export backup`
 -  - `/tpadata clean`
+
+#### `/tpahomeset cost <money/points> <金额>`
+- **功能描述**：设置家园传送费用
+- **使用权限**：`greattpa.tpahomeset`
+- **参数说明**：
+  - `cost`：设置费用模式
+  - `money/points`：费用类型（金钱或点券）
+  - `金额`：费用金额
+- **使用示例**：
+  - `/tpahomeset cost money 100`
+  - `/tpahomeset cost points 50`
 
 #### `/tpahomemailclear <玩家>`
 - **功能描述**：清空指定玩家的家园邮件
@@ -374,6 +402,31 @@ GreatTPA 是一个为Paper 服务器以及旗下分支打造的全能传送插�
 - **权限等级**：玩家
 - **使用场景**：允许玩家使用 `/tpagui` 命令打开 GUI 界面
 
+#### `greattpa.tpaautoaccept`
+- **作用范围**：传送设置
+- **权限等级**：玩家
+- **使用场景**：允许玩家使用 `/tpaautoaccept` 命令设置是否自动同意传送请求
+
+#### `greattpa.tpahomeset`
+- **作用范围**：家园系统
+- **权限等级**：玩家
+- **使用场景**：允许玩家使用 `/tpahomeset` 命令设置家园传送费用
+
+#### `greattpa.tpahomemail`
+- **作用范围**：家园邮件系统
+- **权限等级**：玩家
+- **使用场景**：允许玩家使用 `/tpahomemailgui` 命令查看家园传送邮件
+
+#### `greattpa.tpahomemail.admin`
+- **作用范围**：家园邮件系统
+- **权限等级**：管理员
+- **使用场景**：允许管理员使用 `/tpahomemailclear` 和 `/tpahomemailclearall` 命令管理家园邮件
+
+#### `greattpa.bypass.flying`
+- **作用范围**：传送限制
+- **权限等级**：管理员
+- **使用场景**：允许在飞行状态下使用传送类功能
+
 #### `greattpa.tpahelp`
 - **作用范围**：帮助信息
 - **权限等级**：玩家
@@ -399,6 +452,7 @@ GreatTPA 是一个为Paper 服务器以及旗下分支打造的全能传送插�
 - **使用场景**：包含所有玩家基础权限，适合普通玩家
 - **包含权限**：
   - `greattpa.tpa`
+  - `greattpa.tpaautoaccept`
   - `greattpa.tpahere`
   - `greattpa.tpaaccept`
   - `greattpa.tpadeny`
@@ -415,6 +469,8 @@ GreatTPA 是一个为Paper 服务器以及旗下分支打造的全能传送插�
   - `greattpa.tpadelhome`
   - `greattpa.tpagui`
   - `greattpa.tpahelp`
+  - `greattpa.tpahomeset`
+  - `greattpa.tpahomemail`
 
 #### `greattpa.admin`
 - **作用范围**：所有管理员功能
@@ -423,6 +479,8 @@ GreatTPA 是一个为Paper 服务器以及旗下分支打造的全能传送插�
 - **包含权限**：
   - `greattpa.reload`
   - `greattpa.tpadata`
+  - `greattpa.tpahomemail.admin`
+  - `greattpa.bypass.flying`
 
 #### `greattpa.*`
 - **作用范围**：所有功能
@@ -459,6 +517,10 @@ GreatTPA 是一个为Paper 服务器以及旗下分支打造的全能传送插�
 ```
 GreatTPA/
 ├── src/main/java/xyz/tolite/greatTPA/  # 主源代码目录
+│   ├── api/                           # API相关
+│   │   ├── libs/                      # API依赖库
+│   │   │   └── boosted-yaml-1.3.7.jar
+│   │   └── GreatTPAApi.java           # API接口
 │   ├── GreatTPA.java                  # 主类文件
 │   ├── commands/                      # 命令处理类
 │   │   ├── BaseCommand.java           # 命令基类
@@ -466,6 +528,7 @@ GreatTPA/
 │   │   ├── TPACommand.java            # TPA命令实现
 │   │   ├── TPAHereCommand.java        # TPAHere命令实现
 │   │   ├── TPAAcceptCommand.java      # TPAAccept命令实现
+│   │   ├── TPAAutoAcceptCommand.java  # TPAAutoAccept命令实现
 │   │   ├── TPADenyCommand.java        # TPADeny命令实现
 │   │   ├── TPACancelCommand.java      # TPACancel命令实现
 │   │   ├── ToggleCommand.java         # Toggle命令实现
@@ -477,19 +540,26 @@ GreatTPA/
 │   │   ├── TPAHomeCommand.java        # TPAHome命令实现
 │   │   ├── SetHomeCommand.java        # SetHome命令实现
 │   │   ├── DelHomeCommand.java        # DelHome命令实现
+│   │   ├── TPAHomeSetCommand.java     # TPAHomeSet命令实现
 │   │   ├── BackCommand.java           # Back命令实现
 │   │   ├── TPAGUICommand.java         # TPAGUI命令实现
 │   │   ├── TPAHelpCommand.java        # TPAHelp命令实现
 │   │   ├── TPAReloadCommand.java      # TPAReload命令实现
-│   │   └── TPADataCommand.java        # TPAData命令实现
+│   │   ├── TPADataCommand.java        # TPAData命令实现
+│   │   ├── TPAHomeMailClearCommand.java    # 家园邮件清理命令
+│   │   ├── TPAHomeMailClearAllCommand.java # 全部家园邮件清理命令
+│   │   └── TPAHomeMailGUICommand.java      # 家园邮件GUI命令
 │   ├── database/                      # 数据库相关类
 │   │   ├── DatabaseManager.java       # 数据库管理器
 │   │   ├── DataConverter.java         # 数据转换器
-│   │   └── models/                    # 数据模型
-│   │       ├── PlayerData.java        # 玩家数据模型
-│   │       ├── TPARequest.java        # 传送请求数据模型
-│   │       ├── HomeLocation.java      # 家园位置数据模型
-│   │       └── DeathLocation.java     # 死亡位置数据模型
+│   │   ├── models/                    # 数据模型
+│   │   │   ├── PlayerData.java        # 玩家数据模型
+│   │   │   ├── TPARequest.java        # 传送请求数据模型
+│   │   │   ├── HomeLocation.java      # 家园位置数据模型
+│   │   │   ├── HomeAdmin.java        # 家园管理模型
+│   │   │   ├── HomeTeleportSetting.java # 家园传送设置模型
+│   │   │   ├── HomeWhitelistEntry.java # 家园白名单条目模型
+│   │   │   └── DeathLocation.java     # 死亡位置数据模型
 │   ├── events/                        # 事件处理类
 │   │   ├── PlayerListener.java        # 玩家事件监听器
 │   │   ├── GUIListener.java           # GUI事件监听器
@@ -505,6 +575,8 @@ GreatTPA/
 │   │   ├── EconomyManager.java        # 经济管理器
 │   │   ├── DeathManager.java          # 死亡点管理器
 │   │   ├── HomeManager.java           # 家园管理器
+│   │   ├── HomePermissionManager.java # 家园权限管理器
+│   │   ├── HomeMailManager.java       # 家园邮件管理器
 │   │   ├── GUIManager.java            # GUI管理器
 │   │   └── BungeeCordManager.java     # BungeeCord管理器
 │   ├── tasks/                         # 定时任务类
@@ -525,9 +597,12 @@ GreatTPA/
     │   ├── zh_CN.yml                  # 中文语言文件
     │   └── en.yml                     # 英文语言文件
     └── gui/                           # GUI配置文件目录
-        ├── home.yml                   # 家园GUI配置
-        ├── back.yml                   # 死亡记录GUI配置
-        └── control_panel.yml          # 控制面板GUI配置
+    ├── home.yml                   # 家园GUI配置
+    ├── back.yml                   # 死亡记录GUI配置
+    ├── control_panel.yml          # 控制面板GUI配置
+    ├── email.yml                  # 邮件GUI配置
+    ├── home_permission.yml        # 家园权限GUI配置
+    └── tpa.yml                    # TPA GUI配置
 ```
 
 ## 常见问题解答

@@ -8,16 +8,19 @@ public class PlayerData {
     private final UUID playerUUID;
     private boolean toggleEnabled;
     private Set<UUID> blockedPlayers;
+    private boolean autoAcceptTpa;
 
     public PlayerData(UUID playerUUID) {
         this.playerUUID = playerUUID;
         this.toggleEnabled = false;
         this.blockedPlayers = new HashSet<>();
+        this.autoAcceptTpa = false;
     }
 
-    public PlayerData(UUID playerUUID, boolean toggleEnabled, String blockedPlayersString) {
+    public PlayerData(UUID playerUUID, boolean toggleEnabled, boolean autoAcceptTpa, String blockedPlayersString) {
         this.playerUUID = playerUUID;
         this.toggleEnabled = toggleEnabled;
+        this.autoAcceptTpa = autoAcceptTpa;
         this.blockedPlayers = new HashSet<>();
 
         if (blockedPlayersString != null && !blockedPlayersString.isEmpty()) {
@@ -26,16 +29,30 @@ public class PlayerData {
                 try {
                     blockedPlayers.add(UUID.fromString(uuid));
                 } catch (IllegalArgumentException e) {
-                    // 忽略无效的UUID
                 }
             }
         }
     }
 
-    // Getter 和 Setter 方法
-    public UUID getPlayerUUID() { return playerUUID; }
-    public boolean isToggleEnabled() { return toggleEnabled; }
-    public void setToggleEnabled(boolean toggleEnabled) { this.toggleEnabled = toggleEnabled; }
+    public UUID getPlayerUUID() {
+        return playerUUID;
+    }
+
+    public boolean isToggleEnabled() {
+        return toggleEnabled;
+    }
+
+    public void setToggleEnabled(boolean toggleEnabled) {
+        this.toggleEnabled = toggleEnabled;
+    }
+
+    public boolean isAutoAcceptTpa() {
+        return autoAcceptTpa;
+    }
+
+    public void setAutoAcceptTpa(boolean autoAcceptTpa) {
+        this.autoAcceptTpa = autoAcceptTpa;
+    }
 
     public Set<UUID> getBlockedPlayers() {
         return new HashSet<>(blockedPlayers);
@@ -56,7 +73,9 @@ public class PlayerData {
     public String getBlockedPlayersString() {
         StringBuilder sb = new StringBuilder();
         for (UUID uuid : blockedPlayers) {
-            if (sb.length() > 0) sb.append(",");
+            if (sb.length() > 0) {
+                sb.append(",");
+            }
             sb.append(uuid.toString());
         }
         return sb.toString();

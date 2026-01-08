@@ -7,6 +7,8 @@ import xyz.tolite.greatTPA.GreatTPA;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.Map;
@@ -21,8 +23,11 @@ public class ConfigUtil {
     private FileConfiguration controlPanelGUI;
     private FileConfiguration emailGUI;
     private FileConfiguration homePermissionGUI;
+    private FileConfiguration tpaGUI;
 
     private final Map<String, FileConfiguration> guiConfigs;
+
+    private static final String DEFAULT_CONFIG_VERSION = "1.0.9";
 
     public ConfigUtil(GreatTPA plugin) {
         this.plugin = plugin;
@@ -47,8 +52,9 @@ public class ConfigUtil {
             languageFolder.mkdirs();
         }
 
-        // 加载主配置
         plugin.saveDefaultConfig();
+        upgradeMainConfig();
+        plugin.reloadConfig();
         config = plugin.getConfig();
 
         // 加载语言配置
@@ -70,7 +76,7 @@ public class ConfigUtil {
     }
 
     private void loadGUIConfigs() {
-        String[] guiFiles = {"back.yml", "home.yml", "control_panel.yml", "email.yml", "home_permission.yml"};
+        String[] guiFiles = {"back.yml", "home.yml", "control_panel.yml", "email.yml", "home_permission.yml", "tpa.yml"};
 
         for (String fileName : guiFiles) {
             File guiFile = new File(plugin.getDataFolder(), "gui/" + fileName);
@@ -104,12 +110,16 @@ public class ConfigUtil {
                     case "home_permission.yml":
                         homePermissionGUI = guiConfig;
                         break;
+                    case "tpa.yml":
+                        tpaGUI = guiConfig;
+                        break;
                 }
             }
         }
     }
 
     public void reloadConfigs() {
+        upgradeMainConfig();
         plugin.reloadConfig();
         config = plugin.getConfig();
         loadLanguageConfig();
@@ -147,6 +157,10 @@ public class ConfigUtil {
 
     public FileConfiguration getHomePermissionGUIConfig() {
         return homePermissionGUI;
+    }
+
+    public FileConfiguration getTpaGUIConfig() {
+        return tpaGUI;
     }
 
     public FileConfiguration getGUIConfig(String name) {
@@ -202,6 +216,7 @@ public class ConfigUtil {
                 case "config":
                     File target = new File(plugin.getDataFolder(), "config.yml");
                     importedConfig.save(target);
+                    upgradeMainConfig();
                     plugin.reloadConfig();
                     config = plugin.getConfig();
                     // 重新加载语言与GUI
@@ -247,5 +262,54 @@ public class ConfigUtil {
         }
 
         return false;
+    }
+
+    private void upgradeMainConfig() {
+        File configFile = new File(plugin.getDataFolder(), "config.yml");
+        if (!configFile.exists()) {
+            return;
+        }
+
+        YamlConfiguration currentConfig = YamlConfiguration.loadConfiguration(configFile);
+
+        try (InputStream defaultStream = plugin.getResource("config.yml")) {
+            if (defaultStream == null) {
+                return;
+            }
+
+            YamlConfiguration defaultConfig = YamlConfiguration.loadConfiguration(
+                    new InputStreamReader(defaultStream, StandardCharsets.UTF_8)
+            );
+
+            String currentVersion = currentConfig.getString("version", "1.0.0");
+            String latestVersion = defaultConfig.getString("version", DEFAULT_CONFIG_VERSION);
+
+            if (currentVersion != null && currentVersion.equals(latestVersion)) {
+                return;
+            }
+
+            for (String path : defaultConfig.getKeys(true)) {
+                if (defaultConfig.isConfigurationSection(path)) {
+                    if (!currentConfig.isConfigurationSection(path) && !currentConfig.contains(path)) {
+                        currentConfig.createSection(path);
+                    }
+                } else {
+                    if (!currentConfig.contains(path)) {
+                        currentConfig.set(path, defaultConfig.get(path));
+                    }
+                }
+            }
+
+            for (String path : currentConfig.getKeys(true)) {
+                if (!defaultConfig.contains(path)) {
+                    currentConfig.set(path, null);
+                }
+            }
+
+            currentConfig.set("version", latestVersion);
+            currentConfig.save(configFile);
+        } catch (IOException e) {
+            plugin.getLogger().warning("升级配置文件失败: " + e.getMessage());
+        }
     }
 }

@@ -1,6 +1,7 @@
 package xyz.tolite.greatTPA.events;
 
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -122,6 +123,7 @@ public class GUIListener implements Listener {
         Inventory controlPanel = guiManager.getControlPanel(player.getUniqueId());
         Inventory homePermissionGUI = guiManager.getHomePermissionGUI(player.getUniqueId());
         Inventory homeMailGUI = guiManager.getHomeMailGUI(player.getUniqueId());
+        Inventory tpaGUI = guiManager.getTpaGUI(player.getUniqueId());
 
         if (clickedInventory.equals(backGUI)) {
             event.setCancelled(true);
@@ -138,6 +140,9 @@ public class GUIListener implements Listener {
         } else if (clickedInventory.equals(homeMailGUI)) {
             event.setCancelled(true);
             handleHomeMailGUIClick(player, event.getSlot(), clickedItem);
+        } else if (clickedInventory.equals(tpaGUI)) {
+            event.setCancelled(true);
+            handleTpaGUIClick(player, event.getSlot(), clickedItem, event.getClick());
         }
     }
 
@@ -218,6 +223,14 @@ public class GUIListener implements Listener {
         return typeName.equals("END_CRYSTAL") || typeName.equals("ENDER_CRYSTAL");
     }
 
+    private boolean isPlayerHead(ItemStack item) {
+        if (item == null) return false;
+
+        Material type = item.getType();
+        String typeName = type.name();
+        return typeName.equals("PLAYER_HEAD") || typeName.equals("SKULL_ITEM");
+    }
+
     private void handleBackGUIClick(Player player, int slot, ItemStack item, ClickType clickType) {
         if (isBarrier(item)) {
             player.closeInventory();
@@ -225,7 +238,6 @@ public class GUIListener implements Listener {
         }
 
         if (isNetherStar(item)) {
-            player.closeInventory();
             guiManager.openControlPanel(player);
             return;
         }
@@ -309,6 +321,51 @@ public class GUIListener implements Listener {
         }
     }
 
+    private void handleTpaGUIClick(Player player, int slot, ItemStack item, ClickType clickType) {
+        if (isBarrier(item)) {
+            player.closeInventory();
+            return;
+        }
+
+        if (item.getType() == Material.ARROW) {
+            String name = item.getItemMeta() != null ? item.getItemMeta().getDisplayName() : "";
+            int currentPage = plugin.getGuiManager().getTpaPage(player.getUniqueId());
+            int targetPage = currentPage;
+            if (name.contains("上一页")) {
+                targetPage = currentPage - 1;
+                if (targetPage < 1) {
+                    targetPage = 1;
+                }
+            } else if (name.contains("下一页")) {
+                targetPage = currentPage + 1;
+            }
+            plugin.getGuiManager().openTpaGUI(player, targetPage);
+            return;
+        }
+
+        if (!isPlayerHead(item)) {
+            return;
+        }
+
+        String targetName = item.getItemMeta() != null ? item.getItemMeta().getDisplayName() : null;
+        if (targetName == null) {
+            return;
+        }
+        targetName = ChatColor.stripColor(targetName).trim();
+
+        Player target = Bukkit.getPlayerExact(targetName);
+        if (target == null || !target.isOnline()) {
+            messageUtil.sendMessage(player, "playerOffline", targetName);
+            return;
+        }
+
+        if (clickType == ClickType.LEFT) {
+            player.performCommand("tpa " + target.getName());
+        } else if (clickType == ClickType.RIGHT) {
+            player.performCommand("tpahere " + target.getName());
+        }
+    }
+
     private void handleHomeGUIClick(Player player, int slot, ItemStack item, ClickType clickType) {
         if (isBarrier(item)) {
             player.closeInventory();
@@ -316,13 +373,11 @@ public class GUIListener implements Listener {
         }
 
         if (isNetherStar(item)) {
-            player.closeInventory();
             guiManager.openControlPanel(player);
             return;
         }
 
         if (isEndCrystal(item)) {
-            player.closeInventory();
             guiManager.openHomeMailGUI(player);
             return;
         }
@@ -406,17 +461,14 @@ public class GUIListener implements Listener {
                 boolean currentToggle = plugin.getRequestManager().isToggleEnabled(player.getUniqueId());
                 plugin.getRequestManager().setToggleEnabled(player.getUniqueId(), !currentToggle);
                 messageUtil.sendMessage(player, !currentToggle ? "toggle.enabled" : "toggle.disabled");
-                player.closeInventory();
                 Bukkit.getScheduler().runTaskLater(plugin, () -> guiManager.openControlPanel(player), 1L);
                 break;
 
             case 12: // 死亡记录GUI
-                player.closeInventory();
                 guiManager.openBackGUI(player);
                 break;
 
             case 14: // 传送点GUI
-                player.closeInventory();
                 guiManager.openHomeGUI(player);
                 break;
 
@@ -445,14 +497,12 @@ public class GUIListener implements Listener {
         if (config != null) {
             int emailSlot = config.getInt("gui.items.email.slot", 11);
             if (slot == emailSlot) {
-                player.closeInventory();
                 guiManager.openHomeMailGUI(player);
                 return;
             }
         }
 
         if (isNetherStar(item)) {
-            player.closeInventory();
             guiManager.openControlPanel(player);
             return;
         }
@@ -474,14 +524,12 @@ public class GUIListener implements Listener {
             if (slot == clearSlot) {
                 plugin.getHomeMailManager().clearMails(player.getUniqueId());
                 messageUtil.sendMessage(player, "homemail.cleared");
-                player.closeInventory();
                 Bukkit.getScheduler().runTaskLater(plugin, () -> guiManager.openHomeMailGUI(player), 1L);
                 return;
             }
         }
 
         if (isNetherStar(item)) {
-            player.closeInventory();
             guiManager.openControlPanel(player);
         }
     }

@@ -65,7 +65,6 @@ public class TPACommand extends BaseCommand {
             return true;
         }
 
-        // 创建传送请求
         TPARequest request = new TPARequest(
                 player.getUniqueId(),
                 target.getUniqueId(),
@@ -74,13 +73,33 @@ public class TPACommand extends BaseCommand {
         );
 
         if (requestManager.createRequest(request)) {
-            messageUtil.sendMessage(player, "tpa.sent", target.getName());
+            boolean autoAccept = requestManager.isAutoAcceptEnabled(target.getUniqueId());
+            if (autoAccept) {
+                int castTime = plugin.getConfig().getInt("command-settings.tpa.cast-time", 0);
+                int waitTime = plugin.getConfig().getInt("command-settings.tpa.wait-time", 3);
+                double maxMoveDistance = plugin.getConfig().getDouble("command-settings.tpa.max-move-distance", 3.0);
 
-            // 发送请求消息给目标玩家（带按钮）
-            String requestMsg = messageUtil.getMessage("tpa.received", player.getName());
-            messageUtil.sendRequestMessage(target, requestMsg, player.getName());
+                new xyz.tolite.greatTPA.tasks.TeleportTask(
+                        plugin,
+                        player,
+                        target.getLocation(),
+                        castTime,
+                        waitTime,
+                        maxMoveDistance,
+                        "tpa"
+                ).start();
 
-            // 设置冷却时间
+                requestManager.removeRequest(request);
+
+                messageUtil.sendMessage(player, "tpa.auto-accepted.sender", target.getName());
+                messageUtil.sendMessage(target, "tpa.auto-accepted.target", player.getName());
+            } else {
+                messageUtil.sendMessage(player, "tpa.sent", target.getName());
+
+                String requestMsg = messageUtil.getMessage("tpa.received", player.getName());
+                messageUtil.sendRequestMessage(target, requestMsg, player.getName());
+            }
+
             int cooldownTime = plugin.getConfig().getInt("command-settings.tpa.cooldowns", 5);
             plugin.getCooldownManager().setCooldown(player, "tpa", cooldownTime);
         } else {

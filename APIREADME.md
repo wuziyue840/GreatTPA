@@ -14,7 +14,7 @@
 
 这是在没有公共仓库时最简单稳定的方式。
 
-1. 将已构建好的 `GreatTPA-0.0.5.jar` 复制到你的插件工程目录下的 `libs/` 目录（路径示例：`your-plugin/libs/GreatTPA-0.0.5.jar`）。
+1. 将已构建好的 `GreatTPA-1.0.8.jar` 复制到你的插件工程目录下的 `libs/` 目录（路径示例：`your-plugin/libs/GreatTPA-1.0.8.jar`）。
 2. 在你的插件 `pom.xml` 中添加：
 
 ```xml
@@ -22,9 +22,9 @@
     <dependency>
         <groupId>xyz.tolite</groupId>
         <artifactId>GreatTPA</artifactId>
-        <version>0.0.5</version>
+        <version>1.0.8</version>
         <scope>system</scope>
-        <systemPath>${project.basedir}/libs/GreatTPA-0.0.5.jar</systemPath>
+        <systemPath>${project.basedir}/libs/GreatTPA-1.0.8.jar</systemPath>
     </dependency>
 </dependencies>
 ```
@@ -33,7 +33,7 @@
 
 ```kotlin
 dependencies {
-    compileOnly(files("libs/GreatTPA-0.0.5.jar"))
+    compileOnly(files("libs/GreatTPA-1.0.8.jar"))
 }
 ```
 
@@ -66,6 +66,7 @@ depend:
 ```java
 GreatTPAApi.isAvailable()                 // 插件是否已加载且启用
 GreatTPAApi.getPlugin()                   // 原始 GreatTPA 插件实例
+GreatTPAApi.getVersion()                  // 插件版本号（plugin.yml 中的 version）
 
 GreatTPAApi.getDatabaseManager()          // DatabaseManager
 GreatTPAApi.getRequestManager()           // RequestManager（TPA 请求系统）
@@ -75,7 +76,7 @@ GreatTPAApi.getDeathManager()             // DeathManager（死亡点）
 GreatTPAApi.getHomeManager()              // HomeManager（家园 / 传送点）
 GreatTPAApi.getHomePermissionManager()    // HomePermissionManager（家园访客费用 / 白名单 / 管理员）
 GreatTPAApi.getHomeMailManager()          // HomeMailManager（家园邮件 / 申请记录）
-GreatTPAApi.getGuiManager()               // GUIManager（控制面板 / Back / Home / Email GUI）
+GreatTPAApi.getGuiManager()               // GUIManager（控制面板 / Back / Home / Email / TPA GUI）
 
 GreatTPAApi.getConfigUtil()               // ConfigUtil（配置工具）
 GreatTPAApi.getMessageUtil()              // MessageUtil（多语言文本工具）
@@ -263,6 +264,16 @@ public class RequestApiExample {
     public void unblockPlayer(UUID player, UUID blocked) {
         GreatTPAApi.getRequestManager().removeBlockedPlayer(player, blocked);
     }
+
+    public boolean isAutoAcceptEnabled(UUID uuid) {
+        RequestManager requestManager = GreatTPAApi.getRequestManager();
+        return requestManager.isAutoAcceptEnabled(uuid);
+    }
+
+    public void setAutoAccept(UUID uuid, boolean enabled) {
+        RequestManager requestManager = GreatTPAApi.getRequestManager();
+        requestManager.setAutoAcceptEnabled(uuid, enabled);
+    }
 }
 ```
 
@@ -398,6 +409,11 @@ public class GuiApiExample {
 
     public void openBackGui(Player player) {
         GreatTPAApi.getGuiManager().openBackGUI(player);
+    }
+
+    public void openTpaGui(Player player) {
+        GUIManager guiManager = GreatTPAApi.getGuiManager();
+        guiManager.openTpaGUI(player, 1);
     }
 }
 ```

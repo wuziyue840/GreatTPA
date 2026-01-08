@@ -129,6 +129,11 @@ command-settings:
     max-move-distance: 0
     wait-time: 0
     cooldowns: 5
+    enable-back: true
+    enable-home: true
+    enable-panel: true
+    enable-email: true
+    enable-tpa: true
   tpatphome:
     enabled: true
     allow-offline: true # 是否允许传送到离线玩家的家园
@@ -254,3 +259,5 @@ permissions:
   tpahelp: greattpa.tpahelp
   tpatphome: greattpa.tpatphome
   tpahomeset: greattpa.tpahomeset
+
+version: "1.0.9" # 请不要修改此版本号，否则会导致插件无法正常加载

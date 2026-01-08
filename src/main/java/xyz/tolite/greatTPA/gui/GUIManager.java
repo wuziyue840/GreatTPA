@@ -27,6 +27,8 @@ public class GUIManager {
     private final Map<UUID, Inventory> controlPanels;
     private final Map<UUID, Inventory> homePermissionGUIs;
     private final Map<UUID, Inventory> homeMailGUIs;
+    private final Map<UUID, Inventory> tpaGUIs;
+    private final Map<UUID, Integer> tpaPages;
 
     public GUIManager(GreatTPA plugin) {
         this.plugin = plugin;
@@ -36,6 +38,8 @@ public class GUIManager {
         this.controlPanels = new HashMap<>();
         this.homePermissionGUIs = new HashMap<>();
         this.homeMailGUIs = new HashMap<>();
+        this.tpaGUIs = new HashMap<>();
+        this.tpaPages = new HashMap<>();
     }
 
     public void openBackGUI(Player player) {
@@ -69,6 +73,118 @@ public class GUIManager {
         player.openInventory(gui);
         homeMailGUIs.put(player.getUniqueId(), gui);
     }
+
+    public void openTpaGUI(Player player, int page) {
+        Inventory gui = createTpaGUI(player, page);
+        player.openInventory(gui);
+        tpaGUIs.put(player.getUniqueId(), gui);
+    }
+
+    public Inventory getTpaGUI(UUID uuid) {
+        return tpaGUIs.get(uuid);
+    }
+
+    public int getTpaPage(UUID uuid) {
+        return tpaPages.getOrDefault(uuid, 1);
+    }
+
+    private Inventory createTpaGUI(Player player, int page) {
+        FileConfiguration config = plugin.getConfigUtil().getTpaGUIConfig();
+        int rows = config.getInt("gui.rows", 6);
+        String title = config.getString("gui.title", "&6TPA 传送面板");
+
+        Inventory gui = Bukkit.createInventory(null, rows * 9, messageUtil.parseColor(title));
+
+        addBorder(gui, config);
+
+        List<Integer> contentSlots = new ArrayList<>();
+        for (int row = 0; row < rows - 1; row++) {
+            for (int col = 0; col < 9; col++) {
+                int index = row * 9 + col;
+                if (index >= gui.getSize()) {
+                    continue;
+                }
+                ItemStack existing = gui.getItem(index);
+                if (existing != null && existing.getType() != Material.AIR) {
+                    continue;
+                }
+                contentSlots.add(index);
+            }
+        }
+
+        List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers());
+        onlinePlayers.remove(player);
+        onlinePlayers.sort(Comparator.comparing(p -> p.getName().toLowerCase()));
+        int pageSize = contentSlots.size();
+        int maxPage = pageSize > 0 ? (int) Math.ceil((double) onlinePlayers.size() / pageSize) : 1;
+        if (maxPage < 1) {
+            maxPage = 1;
+        }
+        if (page < 1) {
+            page = 1;
+        }
+        if (page > maxPage) {
+            page = maxPage;
+        }
+
+        tpaPages.put(player.getUniqueId(), page);
+
+        int startIndex = (page - 1) * pageSize;
+        int endIndex = Math.min(startIndex + pageSize, onlinePlayers.size());
+
+        for (int i = startIndex; i < endIndex && i - startIndex < contentSlots.size(); i++) {
+            Player target = onlinePlayers.get(i);
+            ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+            SkullMeta meta = (SkullMeta) head.getItemMeta();
+            meta.setOwningPlayer(target);
+            meta.setDisplayName(messageUtil.parseColor("&e" + target.getName()));
+            List<String> lore = new ArrayList<>();
+            lore.add(messageUtil.parseColor("&7左键: 发送 /tpa 请求"));
+            lore.add(messageUtil.parseColor("&7右键: 发送 /tpahere 请求"));
+            meta.setLore(lore);
+            head.setItemMeta(meta);
+            gui.setItem(contentSlots.get(i - startIndex), head);
+        }
+
+        if (config.isConfigurationSection("gui.items")) {
+            org.bukkit.configuration.ConfigurationSection itemsSection = config.getConfigurationSection("gui.items");
+            for (String key : itemsSection.getKeys(false)) {
+                org.bukkit.configuration.ConfigurationSection itemSection = itemsSection.getConfigurationSection(key);
+                if (itemSection == null) {
+                    continue;
+                }
+                int slot = itemSection.getInt("slot", -1);
+                if (slot < 0 || slot >= gui.getSize()) {
+                    continue;
+                }
+                String materialName = itemSection.getString("material", "PAPER");
+                String name = itemSection.getString("name", "&f");
+                List<String> loreLines = itemSection.getStringList("lore");
+
+                Material material;
+                try {
+                    material = Material.valueOf(materialName);
+                } catch (IllegalArgumentException e) {
+                    material = Material.PAPER;
+                }
+
+                ItemStack item = new ItemStack(material);
+                ItemMeta meta = item.getItemMeta();
+                meta.setDisplayName(messageUtil.parseColor(name.replace("{page}", String.valueOf(page)).replace("{maxPage}", String.valueOf(maxPage))));
+                List<String> parsedLore = new ArrayList<>();
+                for (String line : loreLines) {
+                    parsedLore.add(messageUtil.parseColor(line.replace("{page}", String.valueOf(page)).replace("{maxPage}", String.valueOf(maxPage))));
+                }
+                meta.setLore(parsedLore);
+                item.setItemMeta(meta);
+                gui.setItem(slot, item);
+            }
+        }
+
+        return gui;
+    }
+
+
 
     private Inventory createBackGUI(Player player, List<DeathLocation> deathRecords) {
         FileConfiguration config = plugin.getConfigUtil().getBackGUIConfig();
@@ -649,6 +765,8 @@ public class GUIManager {
         controlPanels.remove(playerUUID);
         homePermissionGUIs.remove(playerUUID);
         homeMailGUIs.remove(playerUUID);
+        tpaGUIs.remove(playerUUID);
+        tpaPages.remove(playerUUID);
     }
     
     public BackGUI getBackGUI() {

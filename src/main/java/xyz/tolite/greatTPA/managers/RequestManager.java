@@ -136,6 +136,19 @@ public class RequestManager {
         }
     }
 
+    public boolean isAutoAcceptEnabled(UUID playerUUID) {
+        PlayerData data = getPlayerData(playerUUID);
+        return data != null && data.isAutoAcceptTpa();
+    }
+
+    public void setAutoAcceptEnabled(UUID playerUUID, boolean enabled) {
+        PlayerData data = getPlayerData(playerUUID);
+        if (data != null) {
+            data.setAutoAcceptTpa(enabled);
+            savePlayerData(data);
+        }
+    }
+
     public void addBlockedPlayer(UUID playerUUID, UUID blockedUUID) {
         PlayerData data = getPlayerData(playerUUID);
         if (data != null) {

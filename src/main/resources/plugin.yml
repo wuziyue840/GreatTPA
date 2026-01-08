@@ -1,5 +1,5 @@
 name: GreatTPA
-version: '1.0.8'
+version: '1.0.9'
 main: xyz.tolite.greatTPA.GreatTPA
 api-version: '1.21'
 authors: [ toilet ]
@@ -20,6 +20,7 @@ permissions:
     default: true
     children:
       greattpa.tpa: true
+      greattpa.tpaautoaccept: true
       greattpa.tpahere: true
       greattpa.tpaaccept: true
       greattpa.tpadeny: true
@@ -80,6 +81,10 @@ commands:
     description: 切换免打扰模式
     usage: /tpatoggle
     permission: greattpa.tpatoggle
+  tpaautoaccept:
+    description: 设置是否自动同意 /tpa 请求
+    usage: /tpaautoaccept <on/off>
+    permission: greattpa.tpaautoaccept
   back:
     description: 传送到最后死亡地点
     usage: /back

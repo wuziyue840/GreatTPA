@@ -30,6 +30,7 @@ public class CommandManager implements CommandExecutor, TabCompleter {
         registerCommand("tpadeny", new TPADenyCommand(plugin));
         registerCommand("tpacancel", new TPACancelCommand(plugin));
         registerCommand("tpatoggle", new ToggleCommand(plugin));
+        registerCommand("tpaautoaccept", new TPAAutoAcceptCommand(plugin));
         registerCommand("back", new BackCommand(plugin));
         registerCommand("tpartp", new TPARTPCommand(plugin));
         registerCommand("tpahelp", new TPAHelpCommand(plugin));

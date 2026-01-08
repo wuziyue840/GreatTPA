@@ -31,6 +31,10 @@ public final class GreatTPAApi {
         return requirePlugin();
     }
 
+    public static String getVersion() {
+        return requirePlugin().getDescription().getVersion();
+    }
+
     public static DatabaseManager getDatabaseManager() {
         return requirePlugin().getDatabaseManager();
     }

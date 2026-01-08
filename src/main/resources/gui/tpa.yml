@@ -1,0 +1,38 @@
+gui:
+  rows: 6
+  title: "&6TPA 传送面板"
+
+  border:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+    slots:
+      - 0,1,2,3,4,5,6,7,8
+      - 9,17,18,26,27,35,36,44,45,46,47,48,49,50,51,52,53
+
+  items:
+    prev-page:
+      slot: 45
+      material: ARROW
+      name: "&e上一页"
+      lore:
+        - "&7切换到上一页"
+    next-page:
+      slot: 46
+      material: ARROW
+      name: "&e下一页"
+      lore:
+        - "&7切换到下一页"
+    info:
+      slot: 49
+      material: NETHER_STAR
+      name: "&bTPA 玩家列表"
+      lore:
+        - "&7左键: 请求传送到玩家"
+        - "&7右键: 请求玩家传送到你"
+    close:
+      slot: 53
+      material: BARRIER
+      name: "&c关闭"
+      lore: []
+
