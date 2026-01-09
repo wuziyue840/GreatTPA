@@ -264,4 +264,4 @@ permissions:
   tpahomemailclear: greattpa.tpahomemail.admin
   tpahomemailclearall: greattpa.tpahomemail.admin
 
-version: "1.0.9" # 请不要修改此版本号，否则会导致插件无法正常加载
+version: "1.0.10" # 请不要修改此版本号，否则会导致插件无法正常加载
