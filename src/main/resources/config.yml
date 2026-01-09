@@ -245,6 +245,7 @@ permissions:
   tpadeny: greattpa.tpadeny
   tpacancel: greattpa.tpacancel
   tpatoggle: greattpa.tpatoggle
+  tpaautoaccept: greattpa.tpaautoaccept
   back: greattpa.back
   tpalist: greattpa.tpalist
   tpartp: greattpa.tpartp
@@ -259,5 +260,8 @@ permissions:
   tpahelp: greattpa.tpahelp
   tpatphome: greattpa.tpatphome
   tpahomeset: greattpa.tpahomeset
+  tpahomemail: greattpa.tpahomemail
+  tpahomemailclear: greattpa.tpahomemail.admin
+  tpahomemailclearall: greattpa.tpahomemail.admin
 
 version: "1.0.9" # 请不要修改此版本号，否则会导致插件无法正常加载

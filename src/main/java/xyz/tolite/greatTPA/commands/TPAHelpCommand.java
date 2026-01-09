@@ -42,6 +42,9 @@ public class TPAHelpCommand extends BaseCommand {
         if (sender.hasPermission("greattpa.tpasethome")) {
             messageUtil.sendMessage(sender, "help.tpasethome");
         }
+        if (sender.hasPermission("greattpa.tpadelhome")) {
+            messageUtil.sendMessage(sender, "help.tpadelhome");
+        }
 
         // 高级命令
         if (sender.hasPermission("greattpa.tpatoggle")) {
@@ -58,6 +61,27 @@ public class TPAHelpCommand extends BaseCommand {
         }
         if (sender.hasPermission("greattpa.tpagui")) {
             messageUtil.sendMessage(sender, "help.tpagui");
+        }
+        if (sender.hasPermission("greattpa.tpartp")) {
+            messageUtil.sendMessage(sender, "help.tpartp");
+        }
+        if (sender.hasPermission("greattpa.tpatphome")) {
+            messageUtil.sendMessage(sender, "help.tpatphome");
+        }
+        if (sender.hasPermission("greattpa.tpahomeset")) {
+            messageUtil.sendMessage(sender, "help.tpahomeset");
+        }
+        if (sender.hasPermission("greattpa.tpahomemailgui")) {
+            messageUtil.sendMessage(sender, "help.tpahomemailgui");
+        }
+        if (sender.hasPermission("greattpa.tpahomemailclear")) {
+            messageUtil.sendMessage(sender, "help.tpahomemailclear");
+        }
+        if (sender.hasPermission("greattpa.tpahomemailclearall")) {
+            messageUtil.sendMessage(sender, "help.tpahomemailclearall");
+        }
+        if (sender.hasPermission("greattpa.tpaautoaccept")) {
+            messageUtil.sendMessage(sender, "help.tpaautoaccept");
         }
 
         // 管理员命令

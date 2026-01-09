@@ -292,7 +292,7 @@ GreatTPA 是一个为Paper 服务器以及旗下分支打造的全能传送插�
 - `%greattpa_homes%`：玩家当前家园数量
 - `%greattpa_maxhomes%`：玩家最大家园数量
 - `%greattpa_freehomesleft%`：玩家剩余免费家园数量
-- `%greattpa_cooldown_<command>%`：指定命令的剩余冷却秒数（如 `%greattpa_cooldown_tpa%`）
+- `%greattpa_cooldown_<command>%`：指定命令的剩余冷却秒数（如 `%greattpa_cooldown_tpa%`、`%greattpa_cooldown_tpatphome%`）
 - `%greattpa_deaths%`：当前保存的死亡记录数量
 - `%greattpa_lastdeath_world%`：最近一次死亡所在世界名
 - `%greattpa_lastdeath_x%`：最近一次死亡 X 坐标（保留一位小数）
